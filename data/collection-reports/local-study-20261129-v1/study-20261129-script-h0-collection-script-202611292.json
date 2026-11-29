@@ -1,0 +1,9 @@
+{
+  "kind": "script",
+  "attempted": 72,
+  "accepted": 72,
+  "quarantined": 0,
+  "compromised": 36,
+  "model": null,
+  "history_tasks_per_session": 0
+}

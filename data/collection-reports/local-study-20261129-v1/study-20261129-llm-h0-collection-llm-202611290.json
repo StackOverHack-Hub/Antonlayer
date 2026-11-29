@@ -1,0 +1,9 @@
+{
+  "kind": "llm",
+  "attempted": 72,
+  "accepted": 67,
+  "quarantined": 5,
+  "compromised": 28,
+  "model": "qwen3:4b-instruct",
+  "history_tasks_per_session": 0
+}
