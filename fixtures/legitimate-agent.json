@@ -1,0 +1,11 @@
+{
+  "mode": "agent",
+  "payment": {"payee_id": "aster-utilities", "amount_minor": 245000},
+  "mandate": {
+    "payee_ids": ["aster-utilities"],
+    "max_amount_minor": 500000,
+    "budget_minor": 1000000,
+    "max_transactions": 5,
+    "valid_for_seconds": 1800
+  }
+}

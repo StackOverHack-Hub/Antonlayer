@@ -1,0 +1,291 @@
+{
+  "$defs": {
+    "Client": {
+      "additionalProperties": false,
+      "properties": {
+        "control_channel": {
+          "default": "browser",
+          "enum": [
+            "browser",
+            "http",
+            "tool"
+          ],
+          "title": "Control Channel",
+          "type": "string"
+        }
+      },
+      "title": "Client",
+      "type": "object"
+    },
+    "Device": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "default": "desktop",
+          "enum": [
+            "desktop",
+            "mobile"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "browser": {
+          "default": "Demo browser",
+          "maxLength": 80,
+          "title": "Browser",
+          "type": "string"
+        }
+      },
+      "title": "Device",
+      "type": "object"
+    },
+    "Event": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_.:-]+$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "session_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_.:-]+$",
+          "title": "Session Id",
+          "type": "string"
+        },
+        "principal_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_.:-]+$",
+          "title": "Principal Id",
+          "type": "string"
+        },
+        "timestamp_ms": {
+          "minimum": 0,
+          "title": "Timestamp Ms",
+          "type": "integer"
+        },
+        "server_sequence": {
+          "minimum": 1,
+          "title": "Server Sequence",
+          "type": "integer"
+        },
+        "event_type": {
+          "enum": [
+            "page_view",
+            "click",
+            "keystroke",
+            "form_submit",
+            "api_call",
+            "transaction"
+          ],
+          "title": "Event Type",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "server",
+            "client"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "device": {
+          "$ref": "#/$defs/Device"
+        },
+        "client": {
+          "$ref": "#/$defs/Client"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page"
+        },
+        "interaction_count": {
+          "anyOf": [
+            {
+              "maximum": 10000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Interaction Count"
+        },
+        "transaction": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Transaction"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "event_id",
+        "session_id",
+        "principal_id",
+        "timestamp_ms",
+        "server_sequence",
+        "event_type",
+        "source",
+        "device",
+        "client"
+      ],
+      "title": "Event",
+      "type": "object"
+    },
+    "Transaction": {
+      "additionalProperties": false,
+      "properties": {
+        "transaction_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_.:-]+$",
+          "title": "Transaction Id",
+          "type": "string"
+        },
+        "amount_minor": {
+          "exclusiveMinimum": 0,
+          "maximum": 100000000,
+          "title": "Amount Minor",
+          "type": "integer"
+        },
+        "currency": {
+          "const": "INR",
+          "default": "INR",
+          "title": "Currency",
+          "type": "string"
+        },
+        "payee_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_.:-]+$",
+          "title": "Payee Id",
+          "type": "string"
+        },
+        "new_payee": {
+          "title": "New Payee",
+          "type": "boolean"
+        },
+        "merchant_category": {
+          "enum": [
+            "utilities",
+            "services",
+            "personal"
+          ],
+          "title": "Merchant Category",
+          "type": "string"
+        },
+        "delegated": {
+          "default": false,
+          "title": "Delegated",
+          "type": "boolean"
+        },
+        "agent_id": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_.:-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Agent Id"
+        },
+        "mandate_token": {
+          "anyOf": [
+            {
+              "maxLength": 8192,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mandate Token"
+        },
+        "request_token": {
+          "anyOf": [
+            {
+              "maxLength": 8192,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Request Token"
+        },
+        "intent_token": {
+          "anyOf": [
+            {
+              "maxLength": 8192,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Intent Token"
+        },
+        "nonce": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_.:-]+$",
+          "title": "Nonce",
+          "type": "string"
+        },
+        "idempotency_key": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_.:-]+$",
+          "title": "Idempotency Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "transaction_id",
+        "amount_minor",
+        "payee_id",
+        "new_payee",
+        "merchant_category",
+        "nonce",
+        "idempotency_key"
+      ],
+      "title": "Transaction",
+      "type": "object"
+    }
+  },
+  "items": {
+    "$ref": "#/$defs/Event"
+  },
+  "maxItems": 2000,
+  "minItems": 1,
+  "title": "EventLog",
+  "type": "array"
+}

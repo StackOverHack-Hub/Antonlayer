@@ -1,0 +1,5 @@
+{
+  "mode": "human",
+  "payment": {"payee_id": "aster-utilities", "amount_minor": 245000},
+  "mandate": null
+}

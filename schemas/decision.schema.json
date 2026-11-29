@@ -1,0 +1,227 @@
+{
+  "$defs": {
+    "Reason": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "evidence": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Evidence",
+          "type": "object"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "Reason",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "agent_class": {
+      "enum": [
+        "human",
+        "scripted_bot",
+        "llm_agent"
+      ],
+      "title": "Agent Class",
+      "type": "string"
+    },
+    "agent_class_probabilities": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "propertyNames": {
+        "enum": [
+          "human",
+          "scripted_bot",
+          "llm_agent"
+        ]
+      },
+      "title": "Agent Class Probabilities",
+      "type": "object"
+    },
+    "actor_uncertain": {
+      "title": "Actor Uncertain",
+      "type": "boolean"
+    },
+    "trust_score": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Trust Score",
+      "type": "integer"
+    },
+    "risk_probability": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Risk Probability",
+      "type": "number"
+    },
+    "calibration_status": {
+      "default": "uncalibrated_rules",
+      "enum": [
+        "uncalibrated_rules",
+        "heldout_sigmoid_development",
+        "heldout_sigmoid_observed"
+      ],
+      "title": "Calibration Status",
+      "type": "string"
+    },
+    "data_scope": {
+      "default": "rules",
+      "enum": [
+        "rules",
+        "development_mixed",
+        "observed"
+      ],
+      "title": "Data Scope",
+      "type": "string"
+    },
+    "identity_status": {
+      "enum": [
+        "verified",
+        "unverified",
+        "invalid",
+        "not_applicable"
+      ],
+      "title": "Identity Status",
+      "type": "string"
+    },
+    "mandate_status": {
+      "enum": [
+        "valid",
+        "missing",
+        "expired",
+        "revoked",
+        "out_of_scope",
+        "invalid",
+        "not_applicable"
+      ],
+      "title": "Mandate Status",
+      "type": "string"
+    },
+    "action": {
+      "enum": [
+        "allow",
+        "step_up",
+        "hold",
+        "block"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "reasons": {
+      "items": {
+        "$ref": "#/$defs/Reason"
+      },
+      "minItems": 1,
+      "title": "Reasons",
+      "type": "array"
+    },
+    "action_costs_inr": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "propertyNames": {
+            "enum": [
+              "allow",
+              "step_up",
+              "hold",
+              "block"
+            ]
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Action Costs Inr"
+    },
+    "scoring_latency_ms": {
+      "title": "Scoring Latency Ms",
+      "type": "number"
+    },
+    "decision_id": {
+      "title": "Decision Id",
+      "type": "string"
+    },
+    "state_version": {
+      "title": "State Version",
+      "type": "integer"
+    },
+    "transaction_digest": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Transaction Digest"
+    },
+    "expires_at_ms": {
+      "title": "Expires At Ms",
+      "type": "integer"
+    },
+    "model_version": {
+      "default": "rules-v0.1",
+      "title": "Model Version",
+      "type": "string"
+    },
+    "policy_version": {
+      "default": "mandate-cost-v0.1",
+      "title": "Policy Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "agent_class",
+    "agent_class_probabilities",
+    "actor_uncertain",
+    "trust_score",
+    "risk_probability",
+    "identity_status",
+    "mandate_status",
+    "action",
+    "reasons",
+    "action_costs_inr",
+    "scoring_latency_ms",
+    "decision_id",
+    "state_version",
+    "transaction_digest",
+    "expires_at_ms"
+  ],
+  "title": "Decision",
+  "type": "object"
+}

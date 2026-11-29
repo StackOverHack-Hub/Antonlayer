@@ -1,0 +1,158 @@
+from itertools import pairwise
+from typing import Annotated, Literal
+
+from pydantic import BaseModel, ConfigDict, Field, RootModel, field_validator, model_validator
+
+Identifier = Annotated[str, Field(min_length=1, max_length=100, pattern=r"^[a-zA-Z0-9_.:-]+$")]
+Money = Annotated[int, Field(strict=True, gt=0, le=100_000_000)]
+Actor = Literal["human", "scripted_bot", "llm_agent"]
+Action = Literal["allow", "step_up", "hold", "block"]
+Category = Literal["utilities", "services", "personal"]
+
+
+class Model(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class Device(Model):
+    kind: Literal["desktop", "mobile"] = "desktop"
+    browser: str = Field(default="Demo browser", max_length=80)
+
+
+class Client(Model):
+    control_channel: Literal["browser", "http", "tool"] = "browser"
+
+
+class Transaction(Model):
+    transaction_id: Identifier
+    amount_minor: Money
+    currency: Literal["INR"] = "INR"
+    payee_id: Identifier
+    new_payee: bool
+    merchant_category: Category
+    delegated: bool = False
+    agent_id: Identifier | None = None
+    mandate_token: str | None = Field(default=None, max_length=8192)
+    request_token: str | None = Field(default=None, max_length=8192)
+    intent_token: str | None = Field(default=None, max_length=8192)
+    nonce: Identifier
+    idempotency_key: Identifier
+
+
+class Event(Model):
+    event_id: Identifier
+    session_id: Identifier
+    principal_id: Identifier
+    timestamp_ms: Annotated[int, Field(strict=True, ge=0)]
+    server_sequence: Annotated[int, Field(strict=True, ge=1)]
+    event_type: Literal["page_view", "click", "keystroke", "form_submit", "api_call", "transaction"]
+    source: Literal["server", "client"]
+    device: Device
+    client: Client
+    page: str | None = Field(default=None, max_length=100)
+    interaction_count: Annotated[int, Field(strict=True, ge=0, le=10000)] | None = None
+    transaction: Transaction | None = None
+
+    @model_validator(mode="after")
+    def match_payload(self):
+        if (self.event_type == "transaction") != (self.transaction is not None):
+            raise ValueError("Only transaction events must contain a transaction payload")
+        return self
+
+
+class EventLog(RootModel[list[Event]]):
+    root: Annotated[list[Event], Field(min_length=1, max_length=2000)]
+
+    @model_validator(mode="after")
+    def validate_sequence(self):
+        events = self.root
+        if len({event.session_id for event in events}) != 1:
+            raise ValueError("All events must belong to one session")
+        if len({event.principal_id for event in events}) != 1:
+            raise ValueError("All events must belong to one principal")
+        if len({event.event_id for event in events}) != len(events):
+            raise ValueError("Event IDs must be unique")
+        transaction_ids = [e.transaction.transaction_id for e in events if e.transaction]
+        if len(set(transaction_ids)) != len(transaction_ids):
+            raise ValueError("Transaction IDs must be unique")
+        for before, after in pairwise(events):
+            if after.timestamp_ms < before.timestamp_ms:
+                raise ValueError("Events must be in chronological order")
+            if after.server_sequence <= before.server_sequence:
+                raise ValueError("Server sequence numbers must strictly increase")
+        return self
+
+
+class Reason(Model):
+    code: str
+    message: str
+    evidence: dict[str, str | int | float | bool | None] = Field(default_factory=dict)
+
+
+class Decision(Model):
+    agent_class: Actor
+    agent_class_probabilities: dict[Actor, float]
+    actor_uncertain: bool
+    trust_score: int = Field(ge=0, le=100)
+    risk_probability: float = Field(ge=0, le=1)
+    calibration_status: Literal[
+        "uncalibrated_rules", "heldout_sigmoid_development", "heldout_sigmoid_observed"
+    ] = "uncalibrated_rules"
+    data_scope: Literal["rules", "development_mixed", "observed"] = "rules"
+    identity_status: Literal["verified", "unverified", "invalid", "not_applicable"]
+    mandate_status: Literal[
+        "valid", "missing", "expired", "revoked", "out_of_scope", "invalid", "not_applicable"
+    ]
+    action: Action
+    reasons: list[Reason] = Field(min_length=1)
+    action_costs_inr: dict[Action, float] | None
+    scoring_latency_ms: float
+    decision_id: str
+    state_version: int
+    transaction_digest: str | None
+    expires_at_ms: int
+    model_version: str = "rules-v0.1"
+    policy_version: str = "mandate-cost-v0.1"
+
+
+class SessionCreate(Model):
+    mode: Literal["human", "agent", "script"] = "human"
+    setup: Literal["demo", "observed"] = "demo"
+
+
+class Telemetry(Model):
+    event_type: Literal["page_view", "click", "keystroke", "form_submit"]
+    page: Literal["overview", "payments", "mandate"]
+    interaction_count: Annotated[int, Field(strict=True, ge=0, le=10000)] | None = None
+
+
+class PayeeCreate(Model):
+    name: str = Field(min_length=2, max_length=60)
+    merchant_category: Category = "services"
+
+    @field_validator("name", mode="before")
+    @classmethod
+    def trim_name(cls, value):
+        return value.strip() if isinstance(value, str) else value
+
+
+class PaymentCreate(Model):
+    amount_minor: Money
+    payee_id: Identifier
+
+
+class MandateCreate(Model):
+    payee_ids: list[Identifier] = Field(min_length=1, max_length=20)
+    max_amount_minor: Money = 500_000
+    budget_minor: Money = 1_000_000
+    max_transactions: int = Field(strict=True, ge=1, le=100)
+    valid_for_seconds: int = Field(strict=True, ge=60, le=3600)
+
+
+class ExecuteRequest(Model):
+    decision_id: Identifier
+    idempotency_key: Identifier
+
+
+class StepUpRequest(Model):
+    decision_id: Identifier
