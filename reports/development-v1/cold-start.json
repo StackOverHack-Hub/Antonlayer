@@ -1,0 +1,1 @@
+{"app_initialization_ms":27.158750002854504,"boundary":"fresh app/model/key initialization after Python imports; first prediction before any demo scoring; network excluded","first_prediction_handler_ms":1.706,"model_version":"trained-287a0d6633d18242"}

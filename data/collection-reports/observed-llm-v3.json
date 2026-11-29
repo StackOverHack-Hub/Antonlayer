@@ -1,0 +1,8 @@
+{
+  "kind": "llm",
+  "attempted": 24,
+  "accepted": 22,
+  "quarantined": 2,
+  "compromised": 9,
+  "model": "qwen3:4b-instruct"
+}
