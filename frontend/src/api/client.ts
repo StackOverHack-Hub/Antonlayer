@@ -58,6 +58,9 @@ export async function requestJson<T>(
   }
 
   if (!response.ok) {
+    if (response.status === 401 && window.location.pathname !== "/login") {
+      window.location.assign("/login");
+    }
     throw new ApiError(
       extractErrorDetail(parsed, fallbackError),
       response.status,

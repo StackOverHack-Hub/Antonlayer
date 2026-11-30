@@ -9,7 +9,7 @@ export function StatusBar() {
 
   const statusText =
     connection === "online"
-      ? "Local API connected"
+      ? "Local compute connected"
       : connection === "connecting"
         ? "Connecting to local API"
         : "Local API unavailable";

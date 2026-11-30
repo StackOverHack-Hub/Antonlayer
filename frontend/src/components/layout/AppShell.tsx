@@ -3,6 +3,7 @@ import { CommandPalette } from "./CommandPalette";
 import { Sidebar } from "./Sidebar";
 import { StatusBar } from "./StatusBar";
 import { Topbar } from "./Topbar";
+import { ComputeConnectionBanner } from "./ComputeConnection";
 
 const SIDEBAR_STORAGE_KEY = "antonlayer.sidebarCollapsed";
 
@@ -38,6 +39,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <div className="al-main-column">
         <Topbar />
         <main id="main-content" className="al-main-content">
+          <ComputeConnectionBanner />
           {children}
         </main>
         <StatusBar />

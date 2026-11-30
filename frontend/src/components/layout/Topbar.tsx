@@ -5,6 +5,7 @@ import { useShell } from "../../state/shell";
 import { Icon } from "../shared/Icon";
 import { StatusBadge } from "../shared/StatusBadge";
 import { ThemeToggle } from "./ThemeToggle";
+import { ComputeConnection } from "./ComputeConnection";
 
 const labTitles = {
   collect: "Collect sessions",
@@ -44,6 +45,7 @@ export function Topbar() {
       </div>
 
       <div className="al-topbar-actions">
+        <ComputeConnection />
         {topbarAction}
         <span className="al-topbar-model">
           <StatusBadge tone="neutral">

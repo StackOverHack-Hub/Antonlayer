@@ -13,6 +13,16 @@ export type HealthStatus = {
   model_version: string;
   data_scope: DataScope;
   mock_bank: boolean;
+  execution?: ComputeStatus;
+};
+
+export type ComputeStatus = {
+  mode: "local" | "local_connector";
+  online: boolean;
+  execution_location: "local";
+  full_functionality: boolean;
+  worker_label: string;
+  last_seen_ms?: number;
 };
 
 export type Reason = {

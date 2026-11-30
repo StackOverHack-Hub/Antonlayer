@@ -16,6 +16,8 @@ Read the [v17 findings](reports/diverse-evidence-20261130-v17/readout.md), [pair
 
 ## Run locally
 
+For AWS hosting with the full application running on your workstation, see [hosted interface with local compute](docs/hybrid-hosting.md). The hosted interface keeps all collection, training, evaluation, models, and datasets on the local machine.
+
 Frozen JSONL datasets and prediction logs use [Git LFS](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage). Install Git LFS before cloning. For an existing clone, run `git lfs install` and `git lfs pull` before using a frozen release.
 
 Use Python 3.14, Node.js 24, and [uv](https://docs.astral.sh/uv/). From the repository root:

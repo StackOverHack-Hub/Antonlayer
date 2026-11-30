@@ -125,6 +125,16 @@ def create_app(
             "mock_bank": True,
         }
 
+    @app.get("/v1/connection")
+    def connection_status():
+        return {
+            "mode": "local",
+            "online": True,
+            "execution_location": "local",
+            "full_functionality": True,
+            "worker_label": "This machine",
+        }
+
     @app.post("/v1/score", response_model=Decision, tags=["Scoring"])
     def score_session(log: EventLog, request: Request):
         """Score an ordered event list without consuming budget or changing the ledger."""
