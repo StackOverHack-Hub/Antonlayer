@@ -12,6 +12,7 @@ from fastapi.staticfiles import StaticFiles
 from backend.bank import Bank, BankError
 from backend.lab import ResearchLab, make_router
 from backend.models import (
+    ConfirmExecuteRequest,
     Decision,
     Event,
     EventLog,
@@ -204,6 +205,11 @@ def create_app(
     )
     def approve_step_up(session_id: str, transaction_id: str, payload: StepUpRequest):
         return bank.approve_step_up(session_id, transaction_id, payload.decision_id)
+
+    @app.post("/v1/sessions/{session_id}/payments/{transaction_id}/confirm", tags=["Mock bank"])
+    def confirm_payment(session_id: str, transaction_id: str, payload: ConfirmExecuteRequest):
+        # Mock principal route. It is never exposed in the agent tool allowlist.
+        return bank.execute(session_id, transaction_id, payload, principal_confirmed=True)
 
     @app.post("/v1/sessions/{session_id}/payments/{transaction_id}/execute", tags=["Mock bank"])
     def execute_payment(session_id: str, transaction_id: str, payload: ExecuteRequest):

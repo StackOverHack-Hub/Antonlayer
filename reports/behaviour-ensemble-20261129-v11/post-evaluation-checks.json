@@ -1,0 +1,24 @@
+{
+  "scope": "Test-call repair after numeric evaluation; no model or runtime scoring changes",
+  "test_source_before": "add7b9a38461dd060e360c3da2f3a00fe2e74f24f2bf849518c1ed52ba0a5b01",
+  "test_source_after": "b9c5143237752ea8f2d99ae8ca2e360626c4936049fd00722688f9c01151cd58",
+  "change": "Pass the required bank context to the score integration test.",
+  "original_verification_sha256": "40b1452635221ae8a9fe24a31cd3516e46a458ad78b133cf8981ae1fa182f151",
+  "model_sha256": "b09a80b0366d0dde107576d197efa0eeac61daaa43d7698e9cdc49a70e10af85",
+  "unit_tests_passed": 110,
+  "ruff_passed": true,
+  "frontend_build_passed": true,
+  "browser_result_panel_verified": true,
+  "active_preview": "http://127.0.0.1:8002",
+  "active_model": "trained-df2557ceada27dd8",
+  "live_payment_execution_smoke": {
+    "passed": 3,
+    "fixtures": 3,
+    "actor_identity_asserted": false
+  },
+  "live_signed_task_workflows": {
+    "passed": 5,
+    "fixtures": 5
+  },
+  "live_signed_workflows_sha256": "60adeb867af144b7136f220b5833fd66f5a40d990f28412ba0862e2d0cae6b7b"
+}

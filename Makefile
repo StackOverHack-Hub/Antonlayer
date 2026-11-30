@@ -2,7 +2,8 @@
 
 DATASET ?= data/releases/development-v1
 RUN ?= development-v1
-MODEL = artifacts/$(RUN)/model.bundle.json
+MODEL_RUN ?= $(RUN)
+MODEL = artifacts/$(MODEL_RUN)/model.bundle.json
 RAW ?= .antonlayer/raw
 SEED ?= 73
 SCRIPT_SEED ?= 74
@@ -68,3 +69,7 @@ benchmark:
 
 reproduce:
 	uv run python -m scripts.experiment --dataset $(DATASET) --run $(RUN)
+
+.PHONY: audit-requirements
+audit-requirements:
+	uv run python -m evaluation.requirements --dataset $(DATASET) --model $(MODEL) --report-dir reports/$(RUN) --out reports/$(RUN)/requirements.json

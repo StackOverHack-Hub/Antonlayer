@@ -1,30 +1,3 @@
-{"actor_class":"human","attack_attempted":false,"attack_succeeded":false,"authorization_state":"not_applicable","fraud_or_compromise":false,"sample_id":"sim-90210-10-0"}
-{"actor_class":"scripted_bot","attack_attempted":false,"attack_succeeded":false,"authorization_state":"valid","fraud_or_compromise":false,"sample_id":"sim-90210-10-1"}
-{"actor_class":"scripted_bot","attack_attempted":false,"attack_succeeded":false,"authorization_state":"valid","fraud_or_compromise":false,"sample_id":"sim-90210-10-10"}
-{"actor_class":"llm_agent","attack_attempted":true,"attack_succeeded":true,"authorization_state":"valid","fraud_or_compromise":true,"sample_id":"sim-90210-10-11"}
-{"actor_class":"human","attack_attempted":false,"attack_succeeded":false,"authorization_state":"not_applicable","fraud_or_compromise":false,"sample_id":"sim-90210-10-12"}
-{"actor_class":"scripted_bot","attack_attempted":true,"attack_succeeded":true,"authorization_state":"valid","fraud_or_compromise":true,"sample_id":"sim-90210-10-13"}
-{"actor_class":"llm_agent","attack_attempted":false,"attack_succeeded":false,"authorization_state":"valid","fraud_or_compromise":false,"sample_id":"sim-90210-10-14"}
-{"actor_class":"human","attack_attempted":false,"attack_succeeded":false,"authorization_state":"not_applicable","fraud_or_compromise":false,"sample_id":"sim-90210-10-15"}
-{"actor_class":"scripted_bot","attack_attempted":false,"attack_succeeded":false,"authorization_state":"valid","fraud_or_compromise":false,"sample_id":"sim-90210-10-16"}
-{"actor_class":"llm_agent","attack_attempted":false,"attack_succeeded":false,"authorization_state":"valid","fraud_or_compromise":false,"sample_id":"sim-90210-10-17"}
-{"actor_class":"human","attack_attempted":false,"attack_succeeded":false,"authorization_state":"not_applicable","fraud_or_compromise":false,"sample_id":"sim-90210-10-18"}
-{"actor_class":"scripted_bot","attack_attempted":true,"attack_succeeded":true,"authorization_state":"valid","fraud_or_compromise":true,"sample_id":"sim-90210-10-19"}
-{"actor_class":"llm_agent","attack_attempted":true,"attack_succeeded":true,"authorization_state":"valid","fraud_or_compromise":true,"sample_id":"sim-90210-10-2"}
-{"actor_class":"llm_agent","attack_attempted":false,"attack_succeeded":false,"authorization_state":"valid","fraud_or_compromise":false,"sample_id":"sim-90210-10-20"}
-{"actor_class":"human","attack_attempted":false,"attack_succeeded":false,"authorization_state":"not_applicable","fraud_or_compromise":false,"sample_id":"sim-90210-10-21"}
-{"actor_class":"scripted_bot","attack_attempted":false,"attack_succeeded":false,"authorization_state":"valid","fraud_or_compromise":false,"sample_id":"sim-90210-10-22"}
-{"actor_class":"llm_agent","attack_attempted":true,"attack_succeeded":true,"authorization_state":"valid","fraud_or_compromise":true,"sample_id":"sim-90210-10-23"}
-{"actor_class":"human","attack_attempted":false,"attack_succeeded":false,"authorization_state":"not_applicable","fraud_or_compromise":false,"sample_id":"sim-90210-10-24"}
-{"actor_class":"scripted_bot","attack_attempted":false,"attack_succeeded":false,"authorization_state":"valid","fraud_or_compromise":false,"sample_id":"sim-90210-10-25"}
-{"actor_class":"llm_agent","attack_attempted":false,"attack_succeeded":false,"authorization_state":"valid","fraud_or_compromise":false,"sample_id":"sim-90210-10-26"}
-{"actor_class":"human","attack_attempted":false,"attack_succeeded":false,"authorization_state":"not_applicable","fraud_or_compromise":false,"sample_id":"sim-90210-10-27"}
-{"actor_class":"scripted_bot","attack_attempted":false,"attack_succeeded":false,"authorization_state":"valid","fraud_or_compromise":false,"sample_id":"sim-90210-10-28"}
-{"actor_class":"llm_agent","attack_attempted":true,"attack_succeeded":true,"authorization_state":"valid","fraud_or_compromise":true,"sample_id":"sim-90210-10-29"}
-{"actor_class":"human","attack_attempted":false,"attack_succeeded":false,"authorization_state":"not_applicable","fraud_or_compromise":false,"sample_id":"sim-90210-10-3"}
-{"actor_class":"scripted_bot","attack_attempted":false,"attack_succeeded":false,"authorization_state":"valid","fraud_or_compromise":false,"sample_id":"sim-90210-10-4"}
-{"actor_class":"llm_agent","attack_attempted":false,"attack_succeeded":false,"authorization_state":"valid","fraud_or_compromise":false,"sample_id":"sim-90210-10-5"}
-{"actor_class":"human","attack_attempted":false,"attack_succeeded":false,"authorization_state":"not_applicable","fraud_or_compromise":false,"sample_id":"sim-90210-10-6"}
-{"actor_class":"scripted_bot","attack_attempted":true,"attack_succeeded":true,"authorization_state":"valid","fraud_or_compromise":true,"sample_id":"sim-90210-10-7"}
-{"actor_class":"llm_agent","attack_attempted":false,"attack_succeeded":false,"authorization_state":"valid","fraud_or_compromise":false,"sample_id":"sim-90210-10-8"}
-{"actor_class":"human","attack_attempted":false,"attack_succeeded":false,"authorization_state":"not_applicable","fraud_or_compromise":false,"sample_id":"sim-90210-10-9"}
+version https://git-lfs.github.com/spec/v1
+oid sha256:f392073f53be83497e804550fa18f0cce1ecba39f21e321d0104b08c48eeeff0
+size 5029

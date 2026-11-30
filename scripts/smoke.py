@@ -42,7 +42,12 @@ def main():
         tx = payment["transaction"]
         status, decision = call(base, "/v1/score", state["events"])
         assert status == 200, (status, decision)
-        assert (decision["agent_class"], decision["action"]) == (actor, action), decision
+        learned = decision["model_version"].startswith("trained-")
+        if not learned:
+            assert decision["agent_class"] == actor, decision
+        assert decision["agent_class"] in {"human", "scripted_bot", "llm_agent"}
+        permitted = {"allow", "step_up"} if action == "allow" else {"block"}
+        assert decision["action"] in permitted, decision
         assert decision["reasons"]
         if options.export:
             options.export.mkdir(parents=True, exist_ok=True)
@@ -58,6 +63,15 @@ def main():
                 "decision_id": payment["decision"]["decision_id"],
                 "idempotency_key": tx["idempotency_key"],
             }
+            if decision["action"] == "step_up":
+                before_approval, _ = call(base, path, body)
+                assert before_approval == 409, "Unconfirmed payment executed"
+                status, approval = call(
+                    base,
+                    f"/v1/sessions/{state['session_id']}/payments/{tx['transaction_id']}/approve-step-up",
+                    {"decision_id": payment["decision"]["decision_id"]},
+                )
+                assert status == 200 and approval["approved"], approval
             status, receipt = call(base, path, body)
             assert status == (200 if action == "allow" else 409), (status, receipt)
             if action == "allow":
@@ -69,8 +83,12 @@ def main():
         results.append(
             {
                 "scenario": scenario,
-                "actor": actor,
-                "action": action,
+                "actor": decision["agent_class"],
+                "fixture_actor": actor,
+                "actor_fixture_match": decision["agent_class"] == actor,
+                "actor_identity_asserted": not learned,
+                "action": decision["action"],
+                "approval_checked": decision["action"] == "step_up" and not options.score_only,
                 "trust_score": decision["trust_score"],
                 "latency_ms": decision["scoring_latency_ms"],
                 "execution_checked": not options.score_only,

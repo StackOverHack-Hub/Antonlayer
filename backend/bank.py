@@ -15,6 +15,7 @@ from backend.models import (
     MandateCreate,
     PayeeCreate,
     PaymentCreate,
+    Reason,
     SessionCreate,
     Telemetry,
     Transaction,
@@ -264,6 +265,7 @@ class Bank:
                 source="client",
                 page=request.page,
                 interaction_count=request.interaction_count,
+                invoice_reference=request.invoice_reference,
             )
         return event
 
@@ -481,10 +483,36 @@ class Bank:
             decision = score(
                 log, self.keys, self.context(db, session_id), started, predictor=self.predictor
             )
+            old = Decision.from_saved_json(payment["decision"]) if payment["decision"] else None
+            tx = Transaction.model_validate_json(payment["payload"])
+            retain_approval = bool(
+                old
+                and payment["approved_digest"]
+                == old.transaction_digest
+                == decision.transaction_digest
+                == digest_payment(tx, session_id, log.root[0].principal_id)
+                and old.expires_at_ms > now_ms()
+                and old.state_version == decision.state_version
+                and old.model_version == decision.model_version
+                and old.policy_version == decision.policy_version
+                and old.scoring_contract_version == decision.scoring_contract_version
+                and old.action == decision.action == "step_up"
+                and decision.mandate_status in {"valid", "not_applicable"}
+            )
+            if retain_approval:
+                # Repeated scoring must neither discard consent nor extend its lifetime.
+                decision.expires_at_ms = min(decision.expires_at_ms, old.expires_at_ms)
+                decision.reasons.append(
+                    Reason(
+                        code="PAYMENT_APPROVAL_RETAINED",
+                        message="The existing approval still covers this exact payment and authority state.",
+                    )
+                )
             db.execute(
-                "UPDATE payments SET decision=?, approved_digest=NULL WHERE id=?",
+                "UPDATE payments SET decision=?, approved_digest=? WHERE id=?",
                 (
                     decision.model_dump_json(),
+                    payment["approved_digest"] if retain_approval else None,
                     transaction_id,
                 ),
             )
@@ -496,7 +524,7 @@ class Bank:
             payment = self.payment(db, session_id, transaction_id)
             if not payment["decision"] or payment["receipt"]:
                 raise BankError("Score a pending payment before approval.")
-            decision = Decision.model_validate_json(payment["decision"])
+            decision = Decision.from_saved_json(payment["decision"])
             if decision.decision_id != decision_id or decision.action != "step_up":
                 raise BankError("This decision does not permit step-up approval.")
             if decision.expires_at_ms <= now_ms() or decision.state_version != session["version"]:
@@ -525,7 +553,9 @@ class Bank:
             self.append(db, session, "form_submit", page="payment_step_up_approval")
         return {"approved": True, "transaction_digest": decision.transaction_digest}
 
-    def execute(self, session_id, transaction_id, request: ExecuteRequest):
+    def execute(
+        self, session_id, transaction_id, request: ExecuteRequest, *, principal_confirmed=False
+    ):
         with self.connection(write=True) as db:
             session = self.session(db, session_id)
             payment = self.payment(db, session_id, transaction_id)
@@ -536,7 +566,7 @@ class Bank:
                 return json.loads(payment["receipt"])
             if not payment["decision"]:
                 raise BankError("Score the payment before execution.")
-            saved = Decision.model_validate_json(payment["decision"])
+            saved = Decision.from_saved_json(payment["decision"])
             if request.decision_id != saved.decision_id:
                 raise BankError("The decision does not belong to this payment.")
             if saved.expires_at_ms <= now_ms() or saved.state_version != session["version"]:
@@ -552,12 +582,15 @@ class Bank:
             if (
                 current.model_version != saved.model_version
                 or current.policy_version != saved.policy_version
+                or current.scoring_contract_version != saved.scoring_contract_version
             ):
                 raise BankError("Scoring model or policy changed. Score the payment again.")
             approved = (
                 current.action == "step_up"
                 and current.mandate_status in {"valid", "not_applicable"}
-                and payment["approved_digest"] == current.transaction_digest
+                and (
+                    payment["approved_digest"] == current.transaction_digest or principal_confirmed
+                )
             )
             if current.action != "allow" and not approved:
                 raise BankError("The KYA decision prevents payment execution.", decision=current)
@@ -572,6 +605,12 @@ class Bank:
             )
             if verification.override:
                 raise BankError("Current delegated authority prevents execution.", decision=current)
+            if principal_confirmed and current.action == "step_up":
+                db.execute(
+                    "UPDATE payments SET approved_digest=? WHERE id=?",
+                    (current.transaction_digest, transaction_id),
+                )
+                self.append(db, session, "form_submit", page="payment_step_up_approval")
             executed = now_ms()
             receipt = {
                 "receipt_id": identifier("receipt"),

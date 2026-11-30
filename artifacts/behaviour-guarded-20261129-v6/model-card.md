@@ -1,0 +1,9 @@
+# Antonlayer model run
+
+Data scope: **development_mixed**.
+
+Dataset hash: `55646a0f55411ada91f2e19b8df74660347ded43efbbbb2e424228b0776419d7`.
+
+Actor: forest-hard4-human4-argmax; risk: logistic. Model selection used validation selection only. Risk sigmoid calibration used separate validation calibration groups. Test labels were not read by training.
+
+The deployed actor feature list excludes client channel, IDs, tokens, framework, provenance, and labels. The metadata ablation is a separate artifact. Calibration applies only to the declared data distribution. Serving reports an authority-assisted actor estimate when a fresh registered-agent signature is verified. The signature binds delegation but does not prove the producer of the full session. The behavioural actor estimate remains visible. Agent subtype is still an estimate. Selection compares raw argmax and a threshold fitted on human-proxy calibration records, with both human and observed-agent recall guards. It reports the detection tradeoff and does not rescale probabilities. Without exact verified task approval, recipient changes and payments without history require transaction-bound confirmation. This changes the action policy, not the risk label or probability. Hard authority failures cannot be approved away. Behaviour-only risk uses event and proposal-history features without signed task evidence. Risk training scope: observed_task_intent. Verified task agreement is an authorization signal, not independent fraud evidence. Runtime risk routing: Newly trained task-aware risk with authority context; fixed v4 behavioural probabilities otherwise. Newly trained behavioural candidates are shadow-only after the v5 ranking regression. Confirmation policy is separate.. Simulated traces do not establish real human/agent detection or real fraud performance.

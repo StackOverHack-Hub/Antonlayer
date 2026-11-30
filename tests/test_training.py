@@ -92,6 +92,7 @@ def test_evaluation_reports_all_baselines_and_missing_humans(trained_run, frozen
         "mandate_only",
         "risk_only",
         "combined",
+        "behaviour_review",
     }
     assert report["slices"]["all"]["reason_coverage"] == 1
     assert (tmp_path / "report" / "evaluation.png").exists()

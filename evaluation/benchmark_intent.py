@@ -71,7 +71,12 @@ def benchmark(model_path: Path, output: Path, calls=1000):
                 response.raise_for_status()
                 result = response.json()
                 assert any(r["code"] == "TASK_INTENT_MATCHED" for r in result["reasons"])
-                assert result["policy_version"] == "task-intent-cost-v0.2"
+                assert result["policy_version"] in {
+                    "task-intent-cost-v0.2",
+                    "approval-review-v0.3",
+                    "approval-review-v0.4",
+                    "approval-review-v0.5",
+                }
                 handler = float(response.headers["server-timing"].split("dur=")[1])
                 return handler, (perf_counter() - started) * 1000
 

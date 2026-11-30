@@ -54,6 +54,32 @@
       "title": "Agent Class",
       "type": "string"
     },
+    "behavioral_agent_class": {
+      "anyOf": [
+        {
+          "enum": [
+            "human",
+            "scripted_bot",
+            "llm_agent"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Behavioral Agent Class"
+    },
+    "actor_evidence": {
+      "default": "behavioral",
+      "enum": [
+        "behavioral",
+        "verified_agent_request"
+      ],
+      "title": "Actor Evidence",
+      "type": "string"
+    },
     "agent_class_probabilities": {
       "additionalProperties": {
         "type": "number"
@@ -72,24 +98,130 @@
       "title": "Actor Uncertain",
       "type": "boolean"
     },
+    "actor_assessment": {
+      "anyOf": [
+        {
+          "enum": [
+            "unresolved",
+            "automation_likely",
+            "behavioural_estimate",
+            "verified_delegation"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Actor Assessment"
+    },
     "trust_score": {
       "maximum": 100,
       "minimum": 0,
       "title": "Trust Score",
       "type": "integer"
     },
+    "trust_score_basis": {
+      "enum": [
+        "risk_estimate",
+        "authority_failure",
+        "insufficient_evidence"
+      ],
+      "title": "Trust Score Basis",
+      "type": "string"
+    },
+    "scoring_contract_version": {
+      "default": "kya-score-v1.1",
+      "title": "Scoring Contract Version",
+      "type": "string"
+    },
     "risk_probability": {
-      "maximum": 1,
-      "minimum": 0,
-      "title": "Risk Probability",
-      "type": "number"
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Risk Probability"
+    },
+    "diagnostic_risk_score": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Diagnostic Risk Score"
+    },
+    "invoice_context_status": {
+      "anyOf": [
+        {
+          "enum": [
+            "missing",
+            "unverified",
+            "consistent_with_verified_goal",
+            "conflicts_with_verified_goal"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Invoice Context Status"
+    },
+    "risk_evidence": {
+      "anyOf": [
+        {
+          "enum": [
+            "verified_goal",
+            "insufficient_evidence"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Risk Evidence"
+    },
+    "actor_verdict": {
+      "anyOf": [
+        {
+          "enum": [
+            "verified_agent_request",
+            "unresolved"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Actor Verdict"
     },
     "calibration_status": {
       "default": "uncalibrated_rules",
       "enum": [
+        "insufficient_evidence",
         "uncalibrated_rules",
         "heldout_sigmoid_development",
-        "heldout_sigmoid_observed"
+        "heldout_sigmoid_observed",
+        "conservative_max_of_calibrated_branches_development"
       ],
       "title": "Calibration Status",
       "type": "string"
@@ -167,6 +299,40 @@
       ],
       "title": "Action Costs Inr"
     },
+    "cost_optimal_action": {
+      "anyOf": [
+        {
+          "enum": [
+            "allow",
+            "step_up",
+            "hold",
+            "block"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cost Optimal Action"
+    },
+    "cost_policy_status": {
+      "enum": [
+        "evaluated",
+        "insufficient_evidence",
+        "no_transaction"
+      ],
+      "title": "Cost Policy Status",
+      "type": "string"
+    },
+    "policy_override_reasons": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Policy Override Reasons",
+      "type": "array"
+    },
     "scoring_latency_ms": {
       "title": "Scoring Latency Ms",
       "type": "number"
@@ -210,12 +376,13 @@
     "agent_class_probabilities",
     "actor_uncertain",
     "trust_score",
-    "risk_probability",
+    "trust_score_basis",
     "identity_status",
     "mandate_status",
     "action",
     "reasons",
     "action_costs_inr",
+    "cost_policy_status",
     "scoring_latency_ms",
     "decision_id",
     "state_version",

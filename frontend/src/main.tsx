@@ -206,6 +206,8 @@ function App() {
       (health && decision.model_version !== health.model_version) ||
       decision.expires_at_ms <= Date.now()),
   );
+  const approvalRetained = decision?.action === "step_up" && !paymentNeedsReview &&
+    decision.reasons.some(r => r.code === "PAYMENT_APPROVAL_RETAINED");
   const payeeName = (id: string) =>
     snapshot?.payees.find((p) => p.id === id)?.name ?? id;
   const docsOrigin =
@@ -392,14 +394,14 @@ function App() {
     });
   }
 
-  function approveStepUp() {
+  function confirmReviewedPayment() {
     if (!snapshot || !payment || !decision || paymentNeedsReview) return;
-    void work("Approving payment", async () => {
+    void work("Confirming reviewed payment", async () => {
       await api(
-        `/sessions/${snapshot.session_id}/payments/${payment.transaction.transaction_id}/approve-step-up`,
-        { decision_id: decision.decision_id },
+        `/sessions/${snapshot.session_id}/payments/${payment.transaction.transaction_id}/confirm`,
+        { decision_id: decision.decision_id, idempotency_key: payment.transaction.idempotency_key, confirm_reviewed_payment: true },
       );
-      setStepApproved(true);
+      setStepApproved(false);
       await refresh();
     });
   }
@@ -846,12 +848,12 @@ function App() {
                           cx="60"
                           cy="60"
                           r="51"
-                          strokeDasharray={`${decision.trust_score * 3.2044} 320.44`}
+                          strokeDasharray={`${(decision.trust_score ?? 0) * 3.2044} 320.44`}
                         />
                       </svg>
                       <div>
                         <strong data-testid="trust-score">
-                          {decision.trust_score}
+                          {decision.trust_score ?? "—"}
                         </strong>
                         <span>/ 100</span>
                       </div>
@@ -864,11 +866,15 @@ function App() {
                           : decision.action === "hold"
                             ? "Review before proceeding"
                             : decision.action === "step_up"
-                              ? "Approval comes first"
+                              ? approvalRetained ? "Approval is current" : "Approval comes first"
                               : "Within current controls"}
                       </strong>
                       <p>
-                        {decision.data_scope === "rules"
+                        {decision.trust_score_basis === "insufficient_evidence"
+                          ? "Insufficient payment evidence · zero is not a fraud finding"
+                          : decision.trust_score_basis === "authority_failure"
+                          ? "Required authority check failed"
+                          : decision.data_scope === "rules"
                           ? "Rules estimate · uncalibrated"
                           : decision.data_scope === "development_mixed"
                             ? "Risk calibration · development data only"
@@ -882,9 +888,12 @@ function App() {
                     <div>
                       <span>Actor estimate</span>
                       <strong>
-                        {actorNames[decision.agent_class]}
+                        {decision.actor_verdict === "verified_agent_request" ? "Verified agent request" : decision.actor_verdict === "unresolved" || decision.actor_assessment === "unresolved" ? "Unresolved actor" : decision.actor_assessment === "automation_likely" ? "Automation likely" : actorNames[decision.agent_class]}
                         {decision.actor_uncertain && <small>uncertain</small>}
                       </strong>
+                      {decision.actor_evidence === "verified_agent_request" && decision.behavioral_agent_class && <small>
+                        Verified delegation · behaviour: {actorNames[decision.behavioral_agent_class]}
+                      </small>}
                     </div>
                     <div>
                       <span>Agent identity</span>
@@ -914,7 +923,7 @@ function App() {
                       <strong>
                         {payment?.receipt
                           ? "Transfer completed"
-                          : actionNames[decision.action]}
+                          : approvalRetained ? "Approval current" : actionNames[decision.action]}
                       </strong>
                       <span>
                         {money(payment!.transaction.amount_minor)} to{" "}
@@ -952,7 +961,7 @@ function App() {
                         Payment details or authority changed. Review the payment
                         again.
                       </div>
-                    ) : decision.action === "allow" || stepApproved ? (
+                    ) : decision.action === "allow" || stepApproved || approvalRetained ? (
                       <button
                         className="button primary"
                         onClick={execute}
@@ -964,12 +973,12 @@ function App() {
                       <>
                         <button
                           className="button secondary"
-                          onClick={approveStepUp}
+                          onClick={confirmReviewedPayment}
                           disabled={
                             locked || decision.mandate_status === "missing"
                           }
                         >
-                          Approve this mock payment{" "}
+                          Approve and confirm transfer{" "}
                           <Icon name="shield" size={16} />
                         </button>
                         {decision.mandate_status === "missing" && (
@@ -993,14 +1002,21 @@ function App() {
                     </summary>
                     <div>
                       <p>
-                        Risk estimate:{" "}
-                        {(decision.risk_probability * 100).toFixed(2)}% ·{" "}
-                        {decision.calibration_status.replaceAll("_", " ")}
+                        {decision.risk_probability === null
+                          ? "Insufficient evidence: confirm the exact payment. No risk probability is available."
+                          : decision.calibration_status.startsWith("conservative_max")
+                          ? `Conservative risk score: ${decision.risk_probability.toFixed(3)} · This score is not a calibrated probability.`
+                          : `Risk estimate: ${(decision.risk_probability * 100).toFixed(2)}% · ${decision.calibration_status.replaceAll("_", " ")}`}
                       </p>
-                      {decision.action_costs_inr && (
+                      {decision.cost_optimal_action && <p>Lowest matrix cost: {decision.cost_optimal_action.replaceAll("_", " ")}.</p>}
+                      {!!decision.policy_override_reasons?.length && <p>Required control: {decision.policy_override_reasons.map(code => code.replaceAll("_", " ").toLowerCase()).join("; ")}.</p>}
+                      {decision.invoice_context_status && <p>Invoice context: {decision.invoice_context_status.replaceAll("_", " ")}. This does not certify the invoice issuer.</p>}
+                      {decision.action_costs_inr && decision.risk_probability !== null && (
                         <table>
                           <caption>
-                            Expected cost under the brief's matrix
+                            {decision.risk_probability === null
+                          ? "Insufficient evidence: confirm the exact payment. No risk probability is available."
+                          : decision.calibration_status.startsWith("conservative_max") ? "Cost estimates from the conservative risk score" : "Expected cost under the brief's matrix"}
                           </caption>
                           <thead>
                             <tr>

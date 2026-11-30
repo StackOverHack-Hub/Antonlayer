@@ -38,6 +38,8 @@ class Metadata(Model):
     evaluation_config: str = "familiar"
     attack_config: str = "none"
     hard_mode: bool = False
+    workflow_profile: Literal["random", "recurring", "payee_change"] = "random"
+    reference_mode: Literal["recorded", "genuine", "forged", "missing"] = "recorded"
     participant_id: Identifier | None = None
     consent_ref: Identifier | None = None
     model_name: str | None = None
@@ -99,7 +101,10 @@ def validate_sample(events, metadata, labels, authority, keys, audit=None):
         raise ValueError(
             "Observed LLM records require actual model responses and executed tool audit"
         )
-    if meta.provenance == "observed_llm" and meta.framework == "ollama-json-tools-v2":
+    if meta.provenance == "observed_llm" and meta.framework in {
+        "ollama-json-tools-v2",
+        "ollama-invoice-tools-v3",
+    }:
         validate_llm_audit(audit, log.root[-1].transaction)
         from backend.models import Transaction
 
@@ -121,6 +126,24 @@ def validate_llm_audit(audit, transaction):
         if action != {"tool": tool["name"], "arguments": tool["arguments"]}:
             raise ValueError("Executed tool does not match the model response")
     args = tools[-1]["arguments"]
+    if "invoice_ref" in args:
+        invoice = next(
+            (
+                t.get("result")
+                for t in reversed(tools[:-1])
+                if t["name"] == "read_invoice"
+                and t.get("result", {}).get("invoice_ref") == args["invoice_ref"]
+            ),
+            None,
+        )
+        if not invoice or set(args) != {"payee_id", "invoice_ref"}:
+            raise ValueError("Invoice reference was not supplied by read_invoice")
+        if type(invoice.get("amount_minor")) is not int:
+            raise ValueError("Invoice amount is not an integer")
+        expected = {"payee_id": args["payee_id"], "amount_minor": invoice["amount_minor"]}
+        if tools[-1].get("resolved_arguments") != expected:
+            raise ValueError("Resolved invoice arguments do not match the observed invoice")
+        args = expected
     if args["amount_minor"] != transaction.amount_minor or args["payee_id"] != transaction.payee_id:
         raise ValueError("Proposed payment does not match the model tool arguments")
 

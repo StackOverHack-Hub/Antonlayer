@@ -1,3 +1,4 @@
+import json
 from itertools import pairwise
 from typing import Annotated, Literal
 
@@ -39,6 +40,13 @@ class Transaction(Model):
     idempotency_key: Identifier
 
 
+class InvoiceReference(Model):
+    """Observed document fields, not principal approval or verified authority."""
+
+    payee_id: Identifier
+    amount_minor: Money
+
+
 class Event(Model):
     event_id: Identifier
     session_id: Identifier
@@ -52,11 +60,14 @@ class Event(Model):
     page: str | None = Field(default=None, max_length=100)
     interaction_count: Annotated[int, Field(strict=True, ge=0, le=10000)] | None = None
     transaction: Transaction | None = None
+    invoice_reference: InvoiceReference | None = None
 
     @model_validator(mode="after")
     def match_payload(self):
         if (self.event_type == "transaction") != (self.transaction is not None):
             raise ValueError("Only transaction events must contain a transaction payload")
+        if self.invoice_reference is not None and self.event_type != "page_view":
+            raise ValueError("Invoice references belong to document page views")
         return self
 
 
@@ -91,12 +102,33 @@ class Reason(Model):
 
 class Decision(Model):
     agent_class: Actor
+    behavioral_agent_class: Actor | None = None
+    actor_evidence: Literal["behavioral", "verified_agent_request"] = "behavioral"
     agent_class_probabilities: dict[Actor, float]
     actor_uncertain: bool
-    trust_score: int = Field(ge=0, le=100)
-    risk_probability: float = Field(ge=0, le=1)
+    actor_assessment: (
+        Literal["unresolved", "automation_likely", "behavioural_estimate", "verified_delegation"]
+        | None
+    ) = None
+    trust_score: int = Field(strict=True, ge=0, le=100)
+    trust_score_basis: Literal["risk_estimate", "authority_failure", "insufficient_evidence"]
+    scoring_contract_version: str = "kya-score-v1.1"
+    risk_probability: float | None = Field(default=None, ge=0, le=1)
+    diagnostic_risk_score: float | None = Field(default=None, ge=0, le=1)
+    invoice_context_status: (
+        Literal[
+            "missing", "unverified", "consistent_with_verified_goal", "conflicts_with_verified_goal"
+        ]
+        | None
+    ) = None
+    risk_evidence: Literal["verified_goal", "insufficient_evidence"] | None = None
+    actor_verdict: Literal["verified_agent_request", "unresolved"] | None = None
     calibration_status: Literal[
-        "uncalibrated_rules", "heldout_sigmoid_development", "heldout_sigmoid_observed"
+        "insufficient_evidence",
+        "uncalibrated_rules",
+        "heldout_sigmoid_development",
+        "heldout_sigmoid_observed",
+        "conservative_max_of_calibrated_branches_development",
     ] = "uncalibrated_rules"
     data_scope: Literal["rules", "development_mixed", "observed"] = "rules"
     identity_status: Literal["verified", "unverified", "invalid", "not_applicable"]
@@ -106,6 +138,9 @@ class Decision(Model):
     action: Action
     reasons: list[Reason] = Field(min_length=1)
     action_costs_inr: dict[Action, float] | None
+    cost_optimal_action: Action | None = None
+    cost_policy_status: Literal["evaluated", "insufficient_evidence", "no_transaction"]
+    policy_override_reasons: list[str] = Field(default_factory=list)
     scoring_latency_ms: float
     decision_id: str
     state_version: int
@@ -113,6 +148,22 @@ class Decision(Model):
     expires_at_ms: int
     model_version: str = "rules-v0.1"
     policy_version: str = "mandate-cost-v0.1"
+
+    @classmethod
+    def from_saved_json(cls, payload: str):
+        """Read legacy ledger decisions without weakening the public output schema."""
+        value = json.loads(payload)
+        if "scoring_contract_version" not in value:
+            value["scoring_contract_version"] = "kya-score-v1.0"
+            missing = value.get("trust_score") is None
+            value["trust_score"] = 0 if missing else value["trust_score"]
+            value["trust_score_basis"] = "insufficient_evidence" if missing else "risk_estimate"
+            costs = value.get("action_costs_inr")
+            value["cost_policy_status"] = (
+                "evaluated" if costs else "insufficient_evidence" if missing else "no_transaction"
+            )
+            value["cost_optimal_action"] = min(costs, key=costs.get) if costs else None
+        return cls.model_validate(value)
 
 
 class SessionCreate(Model):
@@ -124,6 +175,14 @@ class Telemetry(Model):
     event_type: Literal["page_view", "click", "keystroke", "form_submit"]
     page: Literal["overview", "payments", "mandate"]
     interaction_count: Annotated[int, Field(strict=True, ge=0, le=10000)] | None = None
+
+    invoice_reference: InvoiceReference | None = None
+
+    @model_validator(mode="after")
+    def reference_page(self):
+        if self.invoice_reference is not None and self.event_type != "page_view":
+            raise ValueError("Invoice references belong to document page views")
+        return self
 
 
 class PayeeCreate(Model):
@@ -152,6 +211,17 @@ class MandateCreate(Model):
 class ExecuteRequest(Model):
     decision_id: Identifier
     idempotency_key: Identifier
+
+
+class ConfirmExecuteRequest(ExecuteRequest):
+    confirm_reviewed_payment: Literal[True]
+
+    @field_validator("confirm_reviewed_payment", mode="before")
+    @classmethod
+    def require_explicit_confirmation(cls, value):
+        if value is not True:
+            raise ValueError("Confirm the reviewed payment explicitly")
+        return value
 
 
 class StepUpRequest(Model):

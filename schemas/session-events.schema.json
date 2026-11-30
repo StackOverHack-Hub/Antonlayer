@@ -136,6 +136,17 @@
             }
           ],
           "default": null
+        },
+        "invoice_reference": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/InvoiceReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "required": [
@@ -150,6 +161,31 @@
         "client"
       ],
       "title": "Event",
+      "type": "object"
+    },
+    "InvoiceReference": {
+      "additionalProperties": false,
+      "description": "Observed document fields, not principal approval or verified authority.",
+      "properties": {
+        "payee_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_.:-]+$",
+          "title": "Payee Id",
+          "type": "string"
+        },
+        "amount_minor": {
+          "exclusiveMinimum": 0,
+          "maximum": 100000000,
+          "title": "Amount Minor",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "payee_id",
+        "amount_minor"
+      ],
+      "title": "InvoiceReference",
       "type": "object"
     },
     "Transaction": {

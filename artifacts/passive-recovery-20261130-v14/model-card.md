@@ -1,0 +1,3 @@
+# Passive recovery with a parent score floor
+
+A new observed-workflow head can raise the legacy passive diagnostic score. It cannot lower it. Parent actor routing stays fixed. Selection rejects additional false flags or raw legitimate hold/block friction. Unsupported traces retain parent scores. The maximum of calibrated branches is a diagnostic score, not a calibrated posterior. Verified goals use a separate refit. Actor candidates use passive features only. Policy stays v0.5. The UI combines explicit approval and execution in one checked database transaction; it does not remove required reviews.

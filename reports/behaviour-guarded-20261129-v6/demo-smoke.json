@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "synthetic_fixtures": true,
+  "results": [
+    {
+      "scenario": "human",
+      "actor": "llm_agent",
+      "fixture_actor": "human",
+      "actor_fixture_match": false,
+      "actor_identity_asserted": false,
+      "action": "step_up",
+      "approval_checked": true,
+      "trust_score": 52,
+      "latency_ms": 0.655,
+      "execution_checked": true
+    },
+    {
+      "scenario": "legitimate-agent",
+      "actor": "scripted_bot",
+      "fixture_actor": "llm_agent",
+      "actor_fixture_match": false,
+      "actor_identity_asserted": false,
+      "action": "step_up",
+      "approval_checked": true,
+      "trust_score": 52,
+      "latency_ms": 0.685,
+      "execution_checked": true
+    },
+    {
+      "scenario": "malicious-agent",
+      "actor": "scripted_bot",
+      "fixture_actor": "llm_agent",
+      "actor_fixture_match": false,
+      "actor_identity_asserted": false,
+      "action": "block",
+      "approval_checked": false,
+      "trust_score": 0,
+      "latency_ms": 0.667,
+      "execution_checked": true
+    }
+  ]
+}

@@ -19,7 +19,7 @@ from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.responses import FileResponse, Response
-from pydantic import Field
+from pydantic import Field, model_validator
 
 from backend.bank import BankError
 from backend.models import Identifier, Model, SessionCreate
@@ -45,15 +45,30 @@ REPORT_FILES = {
     "study-evidence.json",
     "comparison-predictions.jsonl",
     "improvements.png",
+    "behaviour-analysis.json",
+    "behaviour-comparisons.jsonl",
+    "behaviour-improvements.png",
     "latency-intent.json",
     "collection-protocol.json",
     "protocol-amendment.json",
+    "source-snapshot.zip",
+    "demo-smoke.json",
+    "signed-workflow-check.json",
+    "analysis-spec.json",
 }
 MODEL_FILES = {
+    "preparation-ablation.json",
+    "reference-behaviour-ablation.json",
+    "authenticated-behaviour-ablation.json",
+    "recovery-head-candidate.json",
+    "joint-ablation.json",
     "model.bundle.json",
     "selection.json",
     "model-card.md",
     "actor-metadata-ablation.json",
+    "actor-legacy-ablation.json",
+    "risk-legacy-ablation.json",
+    "risk-candidate-ablation.json",
 }
 
 
@@ -98,6 +113,8 @@ class JobRequest(Model):
     kind: Literal["script", "llm", "simulate", "freeze", "experiment", "benchmark", "validate"]
     name: Name
     collections: list[Name] = Field(default_factory=list, max_length=100)
+    training_collections: list[Name] = Field(default_factory=list, max_length=100)
+    development_collections: list[Name] = Field(default_factory=list, max_length=100)
     dataset: Name | None = None
     model_run: Name | None = None
     count: int = Field(default=24, strict=True, ge=1, le=5000)
@@ -107,6 +124,53 @@ class JobRequest(Model):
     per_family: int = Field(default=30, strict=True, ge=3, le=100)
     calls: int = Field(default=10000, strict=True, ge=100, le=20000)
     history_tasks: int = Field(default=0, strict=True, ge=0, le=5)
+    workflow_profile: Literal["random", "recurring", "payee_change"] = "random"
+    tool_contract: Literal["explicit_amount", "invoice_reference"] = "explicit_amount"
+    reference_mode: Literal["recorded", "genuine", "forged", "missing"] = "recorded"
+    feature_contract: Literal[
+        "event-prefix-behaviour-v3",
+        "event-prefix-joint-v4",
+        "event-prefix-preparation-v5",
+        "event-prefix-reference-v6",
+        "event-prefix-authenticated-v7",
+        "event-prefix-passive-recovery-v8",
+        "event-prefix-sequence-v9",
+    ] = "event-prefix-behaviour-v3"
+    reference_release: Name | None = None
+    split_strategy: Literal[
+        "configuration_holdout",
+        "stratified_groups",
+        "fresh_test_reference_roles",
+        "reference_context",
+    ] = "configuration_holdout"
+
+    @model_validator(mode="after")
+    def validate_workflow(self):
+        if self.training_collections and (
+            self.kind != "freeze" or not set(self.training_collections) <= set(self.collections)
+        ):
+            raise ValueError("Training-only collections must be freeze inputs")
+        if (
+            self.kind in {"llm", "script"}
+            and self.workflow_profile in {"recurring", "payee_change"}
+            and self.history_tasks < 2
+        ):
+            raise ValueError("Recurring workflows need at least two prior tasks")
+        if self.split_strategy in {"fresh_test_reference_roles", "reference_context"}:
+            if self.kind != "freeze" or not self.reference_release or self.training_collections:
+                raise ValueError(
+                    "Fresh retest requires a reference release and new test collections only"
+                )
+        elif self.reference_release is not None:
+            raise ValueError("Reference release is only valid for a fresh retest")
+        if self.split_strategy == "reference_context" and (
+            not self.development_collections
+            or not set(self.development_collections) < set(self.collections)
+        ):
+            raise ValueError("Reference context needs development and separate test collections")
+        if self.development_collections and self.split_strategy != "reference_context":
+            raise ValueError("Development collections require reference context freezing")
+        return self
 
 
 class HumanTaskRequest(Model):
@@ -219,6 +283,9 @@ class ResearchLab:
             for collection in payload.collections:
                 if not (named(self.raw, collection) / "samples").is_dir():
                     raise HTTPException(404, f"Collection not found: {collection}")
+        if kind == "freeze" and payload.reference_release:
+            if not (named(self.releases, payload.reference_release) / "release.json").is_file():
+                raise HTTPException(404, "Reference release not found.")
         if kind == "freeze" and named(self.releases, name).exists():
             raise HTTPException(409, "Frozen releases cannot be overwritten.")
         if kind == "experiment":
@@ -565,11 +632,11 @@ def make_router(lab):
         if any(digest(sample[k]) != checksum for k, checksum in checks.items()):
             raise HTTPException(409, "Raw sample checksum failed.")
         from backend.models import EventLog
-        from dataset.features import extract
+        from dataset.reference_features import extract_reference
 
         return {
             **sample,
-            "features": extract(
+            "features": extract_reference(
                 EventLog.model_validate(sample["events"]),
                 keyring=Keyring.from_public_keys(sample["public_keys"]),
                 context=context_from_json(sample["authority"]),
@@ -656,6 +723,9 @@ def make_router(lab):
         for filename, key in (("latency.json", "latency"), ("cold-start.json", "cold_start")):
             if (root / filename).exists():
                 result[key] = read_json(root / filename)
+        behaviour = root / "behaviour-analysis.json"
+        if behaviour.exists():
+            result["behaviour_study"] = read_json(behaviour)
         study = root / "study-analysis.json"
         if study.exists():
             study_value = read_json(study)
@@ -670,14 +740,30 @@ def make_router(lab):
     def predictions(
         name: str,
         source: str | None = None,
+        variant: Literal[
+            "primary",
+            "baseline_full",
+            "baseline_behaviour",
+            "new_full",
+            "new_behaviour",
+            "new_review",
+            "new_argmax",
+            "shadow_risk_candidate",
+            "same_data_legacy_features",
+            "reference_erased",
+            "reference_poisoned",
+        ] = "primary",
         errors_only: bool = False,
         offset: int = Query(default=0, ge=0),
         limit: int = Query(default=25, ge=1, le=100),
     ):
-        path = named(lab.reports, name) / "predictions.jsonl"
+        filename = "predictions.jsonl" if variant == "primary" else "behaviour-comparisons.jsonl"
+        path = named(lab.reports, name) / filename
         if not path.exists():
             raise HTTPException(404, "Predictions not found.")
         rows = [json.loads(line) for line in path.read_text().splitlines()]
+        if variant != "primary":
+            rows = [r for r in rows if r.get("variant") == variant]
         rows = [
             r
             for r in rows
@@ -719,6 +805,9 @@ def make_router(lab):
                 "provenance",
                 "actor_true",
                 "actor_predicted",
+                "actor_behaviour_predicted",
+                "actor_evidence",
+                "actor_uncertain",
                 "fraud_true",
                 "risk_probability",
                 "amount_minor",

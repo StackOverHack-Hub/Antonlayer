@@ -16,6 +16,7 @@ from sklearn.metrics import (
     roc_curve,
 )
 
+from backend.decision_policy import behaviour_review
 from backend.models import EventLog
 from backend.predictor import ModelBundle, predict_model
 from backend.scoring import expected_costs, score
@@ -84,13 +85,63 @@ def metrics(rows):
             )
         ),
     }
+    out["actor_behaviour_macro_f1"] = float(
+        f1_score(
+            true,
+            [r.get("actor_behaviour_predicted", r["actor_predicted"]) for r in rows],
+            labels=present,
+            average="macro",
+            zero_division=0,
+        )
+    )
+    out["verified_actor_evidence_rate"] = sum(
+        r.get("actor_evidence") == "verified_agent_request" for r in rows
+    ) / len(rows)
+    out["actor_metric_basis"] = "behavioural_three_class_prediction"
+    out["actor_with_origin_macro_f1"] = float(
+        f1_score(
+            true,
+            [r.get("actor_with_origin_predicted", r["actor_predicted"]) for r in rows],
+            labels=present,
+            average="macro",
+            zero_division=0,
+        )
+    )
+    public = [r for r in rows if not r.get("risk_diagnostic_only", False)]
+    out["public_risk_estimate_coverage"] = len(public) / len(rows)
+    out["risk_ranking_basis"] = "model_score_including_disclosed_diagnostics"
+    out["numeric_trust_score_coverage"] = sum(
+        type(r.get("trust_score")) is int and 0 <= r["trust_score"] <= 100 for r in rows
+    ) / len(rows)
+    out["public_risk_calibration"] = {
+        "sessions": len(public),
+        "brier": float(
+            brier_score_loss(
+                [int(r["fraud_true"]) for r in public], [r["risk_probability"] for r in public]
+            )
+        )
+        if public
+        else None,
+        "log_loss": float(
+            log_loss(
+                [int(r["fraud_true"]) for r in public],
+                [r["risk_probability"] for r in public],
+                labels=[0, 1],
+            )
+        )
+        if public
+        else None,
+    }
     if len(set(y)) == 2:
         out["risk_roc_auc"] = float(roc_auc_score(y, p))
         out["risk_pr_auc_average_precision"] = float(average_precision_score(y, p))
     else:
         out["risk_ranking_status"] = "undefined: this slice contains one risk outcome"
     legitimate = [r for r in rows if not r["fraud_true"]]
-    for policy in ("allow_all", "rules", "mandate_only", "risk_only", "combined"):
+    policies = ["allow_all", "rules", "mandate_only", "risk_only", "combined"]
+    if all("behaviour_review" in r["actions"] for r in rows):
+        policies.append("behaviour_review")
+    for policy in policies:
         out["policies"][policy] = {
             "cost_per_1000_inr": 1000 * float(np.mean([r["losses"][policy] for r in rows])),
             "legitimate_action_rates": {
@@ -178,7 +229,11 @@ def evaluate_rows(rows, predictor, metadata_model):
             context,
             automation_suspected=False,
         )
-        costs = expected_costs(tx.amount_minor, combined.risk_probability)
+        risk = combined.risk_probability
+        diagnostic_only = risk is None
+        if diagnostic_only:
+            risk = combined.diagnostic_risk_score
+        costs = expected_costs(tx.amount_minor, risk)
         actions = {
             "allow_all": "allow",
             "rules": rules.action,
@@ -186,6 +241,11 @@ def evaluate_rows(rows, predictor, metadata_model):
             "risk_only": min(costs, key=costs.get),
             "combined": combined.action,
         }
+        review_policy = getattr(predictor, "value", {}).get("decision_policy")
+        if review_policy:
+            actions["behaviour_review"] = behaviour_review(
+                log, actions["risk_only"], review_policy
+            )[0]
         label = row["labels"]["fraud_or_compromise"]
         features = extract(log, metadata_ablation=True)
         extended = predict_model(metadata_model, features)
@@ -197,16 +257,33 @@ def evaluate_rows(rows, predictor, metadata_model):
                 "evaluation_config": row["metadata"]["evaluation_config"],
                 "hard_mode": row["metadata"]["hard_mode"],
                 "actor_true": row["labels"]["actor_class"],
-                "actor_predicted": combined.agent_class,
+                "actor_predicted": combined.behavioral_agent_class or combined.agent_class,
+                "actor_with_origin_predicted": combined.agent_class,
+                "actor_behaviour_predicted": combined.behavioral_agent_class
+                or combined.agent_class,
+                "actor_evidence": combined.actor_evidence,
+                "actor_uncertain": combined.actor_uncertain,
                 "rule_actor_predicted": rules.agent_class,
                 "actor_metadata_predicted": max(extended, key=extended.get),
                 "fraud_true": label,
-                "risk_probability": combined.risk_probability,
+                "risk_probability": risk,
+                "risk_diagnostic_only": diagnostic_only,
+                "public_risk_probability": combined.risk_probability,
+                "trust_score": combined.trust_score,
+                "trust_score_basis": combined.trust_score_basis,
+                "scoring_contract_version": combined.scoring_contract_version,
+                "cost_optimal_action": combined.cost_optimal_action,
+                "cost_policy_status": combined.cost_policy_status,
+                "action_costs_inr": combined.action_costs_inr,
+                "policy_override_reasons": combined.policy_override_reasons,
+                "risk_evidence": combined.risk_evidence,
+                "actor_verdict": combined.actor_verdict,
                 "actions": actions,
                 "losses": {
                     name: loss(label, action, tx.amount_minor) for name, action in actions.items()
                 },
                 "has_reasons": bool(combined.reasons),
+                "reason_codes": [r.code for r in combined.reasons],
                 "identity_status": combined.identity_status,
                 "mandate_status": combined.mandate_status,
                 "amount_minor": tx.amount_minor,
@@ -346,6 +423,9 @@ def write_markdown(report, output):
         "",
         "## Interpretation",
         "",
+        "Actor metrics use the behavioural three-class prediction. Verified-origin constraints are reported separately. "
+        "Risk ranking includes explicitly marked diagnostic scores. Public risk-estimate coverage and calibration are reported separately in metrics.json; an abstention is not a fraud probability.",
+        "",
         "Read the source and hard-mode slices before using the aggregate score. Most test records are simulated. "
         "The small observed-agent slices cannot establish real-world risk ranking. No real-human test exists in this release.",
         "",
@@ -368,13 +448,60 @@ def write_markdown(report, output):
     (output / "results.md").write_text("\n".join(lines))
 
 
-def evaluate(dataset: Path, model_path: Path, output: Path, *, repetitions=250):
+def evaluate(
+    dataset: Path,
+    model_path: Path,
+    output: Path,
+    *,
+    repetitions=250,
+    holdout_protocol: Path | None = None,
+    holdout_amendment: Path | None = None,
+):
     if output.exists():
         raise FileExistsError("Evaluation outputs are immutable; choose a new evaluation name")
     manifest = verify_release(dataset)
     predictor = ModelBundle.load(model_path)
+    protocol = None
+    amendment = None
     if predictor.value["dataset_hash"] != manifest["dataset_hash"]:
-        raise ValueError("Model and frozen release do not match")
+        if holdout_protocol is None:
+            raise ValueError("Model and frozen release do not match")
+        protocol = json.loads(holdout_protocol.read_text())
+        if digest({k: v for k, v in protocol.items() if k != "protocol_hash"}) != protocol.get(
+            "protocol_hash"
+        ):
+            raise ValueError("Holdout protocol checksum changed")
+        if not (
+            protocol["bundle_hash"] == predictor.value["bundle_hash"]
+            and protocol["reference_release_hash"]
+            == predictor.value["dataset_hash"]
+            == manifest.get("reference_release_hash")
+            and protocol["holdout_configuration"] == manifest.get("heldout_config")
+        ):
+            raise ValueError("Holdout protocol does not bind this model and release")
+        test_metadata = load_partition(dataset, "test")
+        if any(
+            r["events"][0]["timestamp_ms"] <= protocol["registered_at_ms"] for r in test_metadata
+        ):
+            raise ValueError("External test collection predates fixed-model registration")
+        import hashlib
+
+        root = Path(__file__).resolve().parents[1]
+        expected_sources = protocol["source_sha256"]
+        if holdout_amendment is not None:
+            amendment = json.loads(holdout_amendment.read_text())
+            if (
+                digest({k: v for k, v in amendment.items() if k != "amendment_hash"})
+                != amendment.get("amendment_hash")
+                or amendment.get("protocol_hash") != protocol["protocol_hash"]
+                or amendment.get("bundle_hash") != predictor.value["bundle_hash"]
+                or amendment.get("permitted_change") != "group_freeze_contract_compatibility"
+            ):
+                raise ValueError("Invalid external evaluation repair amendment")
+            expected_sources = {**expected_sources, **amendment["source_sha256"]}
+        for name, expected in expected_sources.items():
+            if hashlib.sha256((root / name).read_bytes()).hexdigest() != expected:
+                raise ValueError(f"Registered external evaluation source changed: {name}")
     metadata_model = json.loads((model_path.parent / "actor-metadata-ablation.json").read_text())
     if digest(metadata_model) != predictor.value["metadata_ablation_hash"]:
         raise ValueError("Metadata ablation checksum mismatch")
@@ -405,6 +532,13 @@ def evaluate(dataset: Path, model_path: Path, output: Path, *, repetitions=250):
             )
         },
         "model_version": predictor.version,
+        "training_dataset_hash": predictor.value["dataset_hash"],
+        "evaluation_type": "registered_external_configuration_holdout"
+        if protocol
+        else "same_release_test",
+        "holdout_protocol_hash": protocol["protocol_hash"] if protocol else None,
+        "holdout_amendment_hash": amendment["amendment_hash"] if amendment else None,
+        "actor_evidence_constraint": predictor.value.get("actor_evidence_constraint"),
         "bundle_hash": predictor.value["bundle_hash"],
         "slices": {name: metrics(subset) for name, subset in slices.items()},
         "bootstrap": bootstrap(rows, repetitions),
@@ -424,8 +558,17 @@ def main():
     parser.add_argument("--model", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--bootstrap", type=int, default=250)
+    parser.add_argument("--holdout-protocol", type=Path)
+    parser.add_argument("--holdout-amendment", type=Path)
     args = parser.parse_args()
-    report = evaluate(args.dataset, args.model, args.out, repetitions=args.bootstrap)
+    report = evaluate(
+        args.dataset,
+        args.model,
+        args.out,
+        repetitions=args.bootstrap,
+        holdout_protocol=args.holdout_protocol,
+        holdout_amendment=args.holdout_amendment,
+    )
     print(
         json.dumps(
             {

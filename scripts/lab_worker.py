@@ -51,6 +51,9 @@ def main():
                 "http://127.0.0.1:11434",
                 args["model"],
                 args.get("history_tasks", 0),
+                args.get("workflow_profile", "random"),
+                args.get("tool_contract", "explicit_amount"),
+                args.get("reference_mode", "recorded"),
             )
             if result["accepted"] == 0:
                 job["result"] = result
@@ -78,10 +81,46 @@ def main():
                 for p in sorted(inputs):
                     stack.enter_context(RecordWriter(p))
                 if kind == "freeze":
-                    from dataset.freeze import freeze
+                    from dataset.freeze import freeze, freeze_retest
 
                     stage("freeze", "Freezing linked groups and reserved configuration")
-                    manifest = freeze(inputs, dataset / name, seed=args["seed"])
+                    training_only = {
+                        r["metadata"]["sample_id"]
+                        for path in inputs
+                        if path.name in args.get("training_collections", [])
+                        for r in read_records(path)
+                    }
+                    if args.get("split_strategy") == "reference_context":
+                        from dataset.reference_release import freeze_reference
+
+                        development = [
+                            p for p in inputs if p.name in args["development_collections"]
+                        ]
+                        manifest = freeze_reference(
+                            dataset / args["reference_release"],
+                            development,
+                            [p for p in inputs if p not in development],
+                            dataset / name,
+                            seed=args["seed"],
+                            feature_version=args["feature_contract"],
+                        )
+                    else:
+                        manifest = (
+                            freeze_retest(
+                                dataset / args["reference_release"], inputs, dataset / name
+                            )
+                            if args.get("split_strategy") == "fresh_test_reference_roles"
+                            else freeze(
+                                inputs,
+                                dataset / name,
+                                seed=args["seed"],
+                                training_only=training_only,
+                                feature_version=args.get(
+                                    "feature_contract", "event-prefix-behaviour-v3"
+                                ),
+                                split_strategy=args.get("split_strategy", "configuration_holdout"),
+                            )
+                        )
                     result = {
                         k: manifest[k]
                         for k in (

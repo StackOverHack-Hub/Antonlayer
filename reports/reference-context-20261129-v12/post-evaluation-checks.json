@@ -1,0 +1,15 @@
+{
+  "model_version": "trained-2d943a9be868f5e7",
+  "model_sha256": "94594c5b57b41e2bf369942096a4119205b20d3726aa37db8adb63deb2023926",
+  "dataset_hash": "e66907aa89db112544bcf0e4bbbc2badcc657226ff06526c052efb4bf9ab31ec",
+  "frozen_artifact_hashes_verified": 23,
+  "unit_tests_passed": 113,
+  "ruff_passed": true,
+  "frontend_build_passed": true,
+  "research_ui_verified": true,
+  "active_preview": "http://127.0.0.1:8002/#lab",
+  "policy_changed": false,
+  "live_payment_execution_checks_passed": 3,
+  "live_signed_task_checks_passed": 5,
+  "live_signed_checks_sha256": "3ee8fd6535a1c49036bf4fd3304e04b248f53148d7cade8ff6ce9993184cf947"
+}
