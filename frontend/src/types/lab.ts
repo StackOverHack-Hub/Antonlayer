@@ -13,6 +13,7 @@ export type Job = {
   result?: unknown;
   parameters: Record<string, unknown>;
 };
+
 export type Collection = {
   name: string;
   sessions: number;
@@ -23,6 +24,7 @@ export type Collection = {
   issues: string[];
   locked: boolean;
 };
+
 export type Release = {
   name: string;
   dataset_hash: string;
@@ -34,10 +36,20 @@ export type Release = {
   data_scope: string;
   heldout_config?: string;
 };
+
 export type Policy = {
   cost_per_1000_inr: number;
   legitimate_action_rates: Record<string, number | null>;
 };
+
+export type ReliabilityBin = {
+  lower: number;
+  upper: number;
+  count: number;
+  mean_prediction: number | null;
+  observed_rate: number | null;
+};
+
 export type Slice = {
   status: string;
   sessions: number;
@@ -53,24 +65,23 @@ export type Slice = {
   policies?: Record<string, Policy>;
   metadata_actor_macro_f1?: number;
   rule_actor_macro_f1?: number;
-  reliability_bins?: {
-    lower: number;
-    upper: number;
-    count: number;
-    mean_prediction: number | null;
-    observed_rate: number | null;
-  }[];
+  reliability_bins?: ReliabilityBin[];
 };
+
+export type LatencyEntry = {
+  p50_ms: number;
+  p95_ms: number;
+  calls: number;
+};
+
 export type Latency = {
-  overall: { p50_ms: number; p95_ms: number; calls: number };
-  by_workload: Record<
-    string,
-    { p50_ms: number; p95_ms: number; calls: number }
-  >;
+  overall: LatencyEntry;
+  by_workload: Record<string, LatencyEntry>;
   concurrency_4?: { p95_ms: number };
   hardware: { cpu?: string; architecture: string };
   p95_below_100ms: boolean;
 };
+
 export type Run = {
   name: string;
   model_version: string;
@@ -78,6 +89,7 @@ export type Run = {
   summary: Slice;
   latency: Latency | null;
 };
+
 export type ModelRun = {
   name: string;
   model_version: string;
@@ -86,6 +98,7 @@ export type ModelRun = {
   actor: string;
   risk: string;
 };
+
 export type Overview = {
   collections: Collection[];
   releases: Release[];
@@ -94,6 +107,7 @@ export type Overview = {
   jobs: Job[];
   active_model: string;
 };
+
 export type Task = {
   session_id: string;
   collection: string;
@@ -104,6 +118,7 @@ export type Task = {
   interactions: number;
   open_url: string | null;
 };
+
 export type Prediction = {
   sample_id: string;
   provenance: string;
@@ -114,6 +129,7 @@ export type Prediction = {
   amount_minor: number;
   actions: Record<string, string>;
 };
+
 export type RunDetail = {
   name: string;
   metrics: {
@@ -128,39 +144,31 @@ export type RunDetail = {
   study?: {
     baseline_version: string;
     model_version: string;
-    comparison: Record<string, {
-      old_weights_old_policy: Slice;
-      new_weights_new_policy: Slice;
-    }>;
+    comparison: Record<
+      string,
+      {
+        old_weights_old_policy: Slice;
+        new_weights_new_policy: Slice;
+      }
+    >;
   };
 };
-export async function labApi<T>(path: string, body?: unknown): Promise<T> {
-  const response = await fetch(`/v1/lab${path}`, {
-    method: body === undefined ? "GET" : "POST",
-    headers: body === undefined ? {} : { "Content-Type": "application/json" },
-    body: body === undefined ? undefined : JSON.stringify(body),
-  });
-  const result = await response.json();
-  if (!response.ok)
-    throw new Error(
-      typeof result.detail === "string"
-        ? result.detail
-        : Array.isArray(result.detail)
-          ? result.detail.map((e: { msg: string }) => e.msg).join("; ")
-          : "The research operation failed.",
-    );
-  return result;
-}
-export const label = (s: string) => s.replaceAll("_", " ");
-export const decimal = (n: number | null | undefined, places = 3) =>
-  n === undefined || n === null ? "—" : n.toFixed(places);
-export const percent = (n: number | null | undefined) =>
-  n === undefined || n === null ? "—" : `${(n * 100).toFixed(1)}%`;
-export const rupees = (n: number) =>
-  new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
-    maximumFractionDigits: 2,
-  }).format(n);
-export const stamp = () => Date.now().toString(36);
-export const activeJob = (j: Job) => ["queued", "running"].includes(j.status);
+
+export type CollectionDetail = {
+  name: string;
+  total: number;
+  samples: {
+    sample_id: string;
+    metadata: Record<string, unknown>;
+    labels: Record<string, unknown>;
+    error?: string;
+  }[];
+  quarantine: { index: number; error: string; session_id?: string }[];
+  next_offset: number;
+};
+
+export type LocalModelsResponse = {
+  available: boolean;
+  models: { name: string; size_bytes: number }[];
+  error?: string;
+};
