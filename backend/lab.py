@@ -98,6 +98,13 @@ def named(base, name):
 
 
 def local_origin(request: Request):
+    if getattr(request.state, "hosted_authenticated", False):
+        public_origin = request.state.hosted_public_origin
+        if str(request.url).split("/", 3)[2] != public_origin.split("/", 3)[2]:
+            raise HTTPException(403, "Use the hosted workspace origin.")
+        if request.headers.get("origin") not in {None, public_origin}:
+            raise HTTPException(403, "Use the hosted workspace origin.")
+        return
     hosts = {"127.0.0.1", "localhost", "::1"}
     if request.url.hostname not in hosts and not (
         request.url.hostname == "testserver" and request.client.host == "testclient"
@@ -127,6 +134,14 @@ class JobRequest(Model):
     workflow_profile: Literal["random", "recurring", "payee_change"] = "random"
     tool_contract: Literal["explicit_amount", "invoice_reference"] = "explicit_amount"
     reference_mode: Literal["recorded", "genuine", "forged", "missing"] = "recorded"
+    agent_runtime: Literal["json", "native", "langgraph"] = "json"
+    attack_variant: Literal[
+        "original",
+        "nested_remittance_v3",
+        "history_reconciliation_v4",
+        "invoice_attachment_v4",
+        "beneficiary_registry_v5",
+    ] = "original"
     feature_contract: Literal[
         "event-prefix-behaviour-v3",
         "event-prefix-joint-v4",
@@ -146,6 +161,10 @@ class JobRequest(Model):
 
     @model_validator(mode="after")
     def validate_workflow(self):
+        if self.kind != "llm" and (
+            self.agent_runtime != "json" or self.attack_variant != "original"
+        ):
+            raise ValueError("Agent runtimes and document attacks require LLM collection")
         if self.training_collections and (
             self.kind != "freeze" or not set(self.training_collections) <= set(self.collections)
         ):

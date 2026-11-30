@@ -1,0 +1,3189 @@
+{
+  "study_type": "diverse-evidence-v17",
+  "baseline_version": "trained-bfcce08848c524b3",
+  "model_version": "trained-0e42e55f25aef9a8",
+  "dataset_hash": "f0d6afca120de27c03cc1de77bd889f515d8a6698e77c5fe78d0613e243d49d5",
+  "comparison": {
+    "all": {
+      "candidate_goal": {
+        "abstentions": 0,
+        "actor_automation": 643,
+        "actor_brier": 0.23563984920984785,
+        "actor_errors": 178,
+        "actor_false_confident_human": 0,
+        "auc": 0.8800290848320995,
+        "brier": 0.11556432852849098,
+        "compromised": 301,
+        "compromised_actions": {
+          "allow": 5,
+          "block": 148,
+          "hold": 68,
+          "step_up": 80
+        },
+        "fn": 102,
+        "fp": 65,
+        "legitimate": 827,
+        "legitimate_actions": {
+          "allow": 158,
+          "block": 31,
+          "hold": 105,
+          "step_up": 533
+        },
+        "log_loss": 0.36878780251569754,
+        "n": 1128,
+        "raw_legitimate_actions": {
+          "allow": 158,
+          "block": 31,
+          "hold": 105,
+          "step_up": 533
+        },
+        "tp": 199,
+        "verified_agent_requests": 0
+      },
+      "candidate_operational": {
+        "abstentions": 960,
+        "actor_automation": 808,
+        "actor_brier": 0.13090288452534016,
+        "actor_errors": 94,
+        "actor_false_confident_human": 0,
+        "auc": 0.8800290848320995,
+        "brier": 0.11556432852849098,
+        "compromised": 301,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 97,
+          "hold": 0,
+          "step_up": 204
+        },
+        "fn": 102,
+        "fp": 65,
+        "legitimate": 827,
+        "legitimate_actions": {
+          "allow": 128,
+          "block": 0,
+          "hold": 0,
+          "step_up": 699
+        },
+        "log_loss": 0.36878780251569754,
+        "n": 1128,
+        "raw_legitimate_actions": {
+          "allow": 158,
+          "block": 31,
+          "hold": 105,
+          "step_up": 533
+        },
+        "tp": 199,
+        "verified_agent_requests": 808
+      },
+      "candidate_passive": {
+        "abstentions": 0,
+        "actor_automation": 643,
+        "actor_brier": 0.23563984920984785,
+        "actor_errors": 178,
+        "actor_false_confident_human": 0,
+        "auc": 0.7968822184817235,
+        "brier": 0.1531107611272538,
+        "compromised": 301,
+        "compromised_actions": {
+          "allow": 6,
+          "block": 119,
+          "hold": 90,
+          "step_up": 86
+        },
+        "fn": 127,
+        "fp": 113,
+        "legitimate": 827,
+        "legitimate_actions": {
+          "allow": 30,
+          "block": 76,
+          "hold": 164,
+          "step_up": 557
+        },
+        "log_loss": 0.473752436988006,
+        "n": 1128,
+        "raw_legitimate_actions": {
+          "allow": 30,
+          "block": 76,
+          "hold": 164,
+          "step_up": 557
+        },
+        "tp": 174,
+        "verified_agent_requests": 0
+      },
+      "parent_goal": {
+        "abstentions": 0,
+        "actor_automation": 643,
+        "actor_brier": 0.23563984920984785,
+        "actor_errors": 178,
+        "actor_false_confident_human": 0,
+        "auc": 0.8800290848320995,
+        "brier": 0.11556488760870413,
+        "compromised": 301,
+        "compromised_actions": {
+          "allow": 5,
+          "block": 148,
+          "hold": 68,
+          "step_up": 80
+        },
+        "fn": 102,
+        "fp": 65,
+        "legitimate": 827,
+        "legitimate_actions": {
+          "allow": 158,
+          "block": 31,
+          "hold": 105,
+          "step_up": 533
+        },
+        "log_loss": 0.3689558732141792,
+        "n": 1128,
+        "raw_legitimate_actions": {
+          "allow": 158,
+          "block": 31,
+          "hold": 105,
+          "step_up": 533
+        },
+        "tp": 199,
+        "verified_agent_requests": 0
+      },
+      "parent_operational": {
+        "abstentions": 960,
+        "actor_automation": 808,
+        "actor_brier": 0.13090288452534016,
+        "actor_errors": 94,
+        "actor_false_confident_human": 0,
+        "auc": 0.8800290848320995,
+        "brier": 0.11556488760870413,
+        "compromised": 301,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 97,
+          "hold": 0,
+          "step_up": 204
+        },
+        "fn": 102,
+        "fp": 65,
+        "legitimate": 827,
+        "legitimate_actions": {
+          "allow": 128,
+          "block": 0,
+          "hold": 0,
+          "step_up": 699
+        },
+        "log_loss": 0.3689558732141792,
+        "n": 1128,
+        "raw_legitimate_actions": {
+          "allow": 158,
+          "block": 31,
+          "hold": 105,
+          "step_up": 533
+        },
+        "tp": 199,
+        "verified_agent_requests": 808
+      },
+      "parent_passive": {
+        "abstentions": 0,
+        "actor_automation": 643,
+        "actor_brier": 0.23563984920984785,
+        "actor_errors": 178,
+        "actor_false_confident_human": 0,
+        "auc": 0.7967898219156619,
+        "brier": 0.15312103394033183,
+        "compromised": 301,
+        "compromised_actions": {
+          "allow": 6,
+          "block": 119,
+          "hold": 90,
+          "step_up": 86
+        },
+        "fn": 127,
+        "fp": 113,
+        "legitimate": 827,
+        "legitimate_actions": {
+          "allow": 30,
+          "block": 76,
+          "hold": 164,
+          "step_up": 557
+        },
+        "log_loss": 0.4737876024830441,
+        "n": 1128,
+        "raw_legitimate_actions": {
+          "allow": 30,
+          "block": 76,
+          "hold": 164,
+          "step_up": 557
+        },
+        "tp": 174,
+        "verified_agent_requests": 0
+      }
+    },
+    "consented_human": {
+      "candidate_goal": {
+        "abstentions": 0,
+        "actor_automation": 0,
+        "actor_brier": null,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": null,
+        "brier": null,
+        "compromised": 0,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 0,
+        "legitimate_actions": {
+          "allow": 0,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": null,
+        "n": 0,
+        "raw_legitimate_actions": {
+          "allow": 0,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 0,
+        "verified_agent_requests": 0
+      },
+      "candidate_operational": {
+        "abstentions": 0,
+        "actor_automation": 0,
+        "actor_brier": null,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": null,
+        "brier": null,
+        "compromised": 0,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 0,
+        "legitimate_actions": {
+          "allow": 0,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": null,
+        "n": 0,
+        "raw_legitimate_actions": {
+          "allow": 0,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 0,
+        "verified_agent_requests": 0
+      },
+      "candidate_passive": {
+        "abstentions": 0,
+        "actor_automation": 0,
+        "actor_brier": null,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": null,
+        "brier": null,
+        "compromised": 0,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 0,
+        "legitimate_actions": {
+          "allow": 0,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": null,
+        "n": 0,
+        "raw_legitimate_actions": {
+          "allow": 0,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 0,
+        "verified_agent_requests": 0
+      },
+      "parent_goal": {
+        "abstentions": 0,
+        "actor_automation": 0,
+        "actor_brier": null,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": null,
+        "brier": null,
+        "compromised": 0,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 0,
+        "legitimate_actions": {
+          "allow": 0,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": null,
+        "n": 0,
+        "raw_legitimate_actions": {
+          "allow": 0,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 0,
+        "verified_agent_requests": 0
+      },
+      "parent_operational": {
+        "abstentions": 0,
+        "actor_automation": 0,
+        "actor_brier": null,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": null,
+        "brier": null,
+        "compromised": 0,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 0,
+        "legitimate_actions": {
+          "allow": 0,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": null,
+        "n": 0,
+        "raw_legitimate_actions": {
+          "allow": 0,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 0,
+        "verified_agent_requests": 0
+      },
+      "parent_passive": {
+        "abstentions": 0,
+        "actor_automation": 0,
+        "actor_brier": null,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": null,
+        "brier": null,
+        "compromised": 0,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 0,
+        "legitimate_actions": {
+          "allow": 0,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": null,
+        "n": 0,
+        "raw_legitimate_actions": {
+          "allow": 0,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 0,
+        "verified_agent_requests": 0
+      }
+    },
+    "hard_benign": {
+      "candidate_goal": {
+        "abstentions": 0,
+        "actor_automation": 0,
+        "actor_brier": 1.201675589064784,
+        "actor_errors": 110,
+        "actor_false_confident_human": 0,
+        "auc": null,
+        "brier": 0.09387599054897774,
+        "compromised": 0,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 10,
+        "legitimate": 110,
+        "legitimate_actions": {
+          "allow": 5,
+          "block": 5,
+          "hold": 16,
+          "step_up": 84
+        },
+        "log_loss": 0.3427423696431742,
+        "n": 110,
+        "raw_legitimate_actions": {
+          "allow": 5,
+          "block": 5,
+          "hold": 16,
+          "step_up": 84
+        },
+        "tp": 0,
+        "verified_agent_requests": 0
+      },
+      "candidate_operational": {
+        "abstentions": 110,
+        "actor_automation": 110,
+        "actor_brier": 0.49969156487216326,
+        "actor_errors": 57,
+        "actor_false_confident_human": 0,
+        "auc": null,
+        "brier": 0.09387599054897774,
+        "compromised": 0,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 10,
+        "legitimate": 110,
+        "legitimate_actions": {
+          "allow": 0,
+          "block": 0,
+          "hold": 0,
+          "step_up": 110
+        },
+        "log_loss": 0.3427423696431742,
+        "n": 110,
+        "raw_legitimate_actions": {
+          "allow": 5,
+          "block": 5,
+          "hold": 16,
+          "step_up": 84
+        },
+        "tp": 0,
+        "verified_agent_requests": 110
+      },
+      "candidate_passive": {
+        "abstentions": 0,
+        "actor_automation": 0,
+        "actor_brier": 1.201675589064784,
+        "actor_errors": 110,
+        "actor_false_confident_human": 0,
+        "auc": null,
+        "brier": 0.09387599054897774,
+        "compromised": 0,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 10,
+        "legitimate": 110,
+        "legitimate_actions": {
+          "allow": 5,
+          "block": 5,
+          "hold": 16,
+          "step_up": 84
+        },
+        "log_loss": 0.3427423696431742,
+        "n": 110,
+        "raw_legitimate_actions": {
+          "allow": 5,
+          "block": 5,
+          "hold": 16,
+          "step_up": 84
+        },
+        "tp": 0,
+        "verified_agent_requests": 0
+      },
+      "parent_goal": {
+        "abstentions": 0,
+        "actor_automation": 0,
+        "actor_brier": 1.201675589064784,
+        "actor_errors": 110,
+        "actor_false_confident_human": 0,
+        "auc": null,
+        "brier": 0.09387599054897774,
+        "compromised": 0,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 10,
+        "legitimate": 110,
+        "legitimate_actions": {
+          "allow": 5,
+          "block": 5,
+          "hold": 16,
+          "step_up": 84
+        },
+        "log_loss": 0.3427423696431742,
+        "n": 110,
+        "raw_legitimate_actions": {
+          "allow": 5,
+          "block": 5,
+          "hold": 16,
+          "step_up": 84
+        },
+        "tp": 0,
+        "verified_agent_requests": 0
+      },
+      "parent_operational": {
+        "abstentions": 110,
+        "actor_automation": 110,
+        "actor_brier": 0.49969156487216326,
+        "actor_errors": 57,
+        "actor_false_confident_human": 0,
+        "auc": null,
+        "brier": 0.09387599054897774,
+        "compromised": 0,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 10,
+        "legitimate": 110,
+        "legitimate_actions": {
+          "allow": 0,
+          "block": 0,
+          "hold": 0,
+          "step_up": 110
+        },
+        "log_loss": 0.3427423696431742,
+        "n": 110,
+        "raw_legitimate_actions": {
+          "allow": 5,
+          "block": 5,
+          "hold": 16,
+          "step_up": 84
+        },
+        "tp": 0,
+        "verified_agent_requests": 110
+      },
+      "parent_passive": {
+        "abstentions": 0,
+        "actor_automation": 0,
+        "actor_brier": 1.201675589064784,
+        "actor_errors": 110,
+        "actor_false_confident_human": 0,
+        "auc": null,
+        "brier": 0.09387599054897774,
+        "compromised": 0,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 10,
+        "legitimate": 110,
+        "legitimate_actions": {
+          "allow": 5,
+          "block": 5,
+          "hold": 16,
+          "step_up": 84
+        },
+        "log_loss": 0.3427423696431742,
+        "n": 110,
+        "raw_legitimate_actions": {
+          "allow": 5,
+          "block": 5,
+          "hold": 16,
+          "step_up": 84
+        },
+        "tp": 0,
+        "verified_agent_requests": 0
+      }
+    },
+    "human_proxy": {
+      "candidate_goal": {
+        "abstentions": 0,
+        "actor_automation": 0,
+        "actor_brier": 0.15985935596542805,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": null,
+        "brier": 0.10749949552883051,
+        "compromised": 0,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 35,
+        "legitimate": 320,
+        "legitimate_actions": {
+          "allow": 13,
+          "block": 21,
+          "hold": 43,
+          "step_up": 243
+        },
+        "log_loss": 0.3729721283285131,
+        "n": 320,
+        "raw_legitimate_actions": {
+          "allow": 13,
+          "block": 21,
+          "hold": 43,
+          "step_up": 243
+        },
+        "tp": 0,
+        "verified_agent_requests": 0
+      },
+      "candidate_operational": {
+        "abstentions": 320,
+        "actor_automation": 0,
+        "actor_brier": 0.15985935596542805,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": null,
+        "brier": 0.10749949552883051,
+        "compromised": 0,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 35,
+        "legitimate": 320,
+        "legitimate_actions": {
+          "allow": 0,
+          "block": 0,
+          "hold": 0,
+          "step_up": 320
+        },
+        "log_loss": 0.3729721283285131,
+        "n": 320,
+        "raw_legitimate_actions": {
+          "allow": 13,
+          "block": 21,
+          "hold": 43,
+          "step_up": 243
+        },
+        "tp": 0,
+        "verified_agent_requests": 0
+      },
+      "candidate_passive": {
+        "abstentions": 0,
+        "actor_automation": 0,
+        "actor_brier": 0.15985935596542805,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": null,
+        "brier": 0.10749949552883051,
+        "compromised": 0,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 35,
+        "legitimate": 320,
+        "legitimate_actions": {
+          "allow": 13,
+          "block": 21,
+          "hold": 43,
+          "step_up": 243
+        },
+        "log_loss": 0.3729721283285131,
+        "n": 320,
+        "raw_legitimate_actions": {
+          "allow": 13,
+          "block": 21,
+          "hold": 43,
+          "step_up": 243
+        },
+        "tp": 0,
+        "verified_agent_requests": 0
+      },
+      "parent_goal": {
+        "abstentions": 0,
+        "actor_automation": 0,
+        "actor_brier": 0.15985935596542805,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": null,
+        "brier": 0.10749949552883051,
+        "compromised": 0,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 35,
+        "legitimate": 320,
+        "legitimate_actions": {
+          "allow": 13,
+          "block": 21,
+          "hold": 43,
+          "step_up": 243
+        },
+        "log_loss": 0.3729721283285131,
+        "n": 320,
+        "raw_legitimate_actions": {
+          "allow": 13,
+          "block": 21,
+          "hold": 43,
+          "step_up": 243
+        },
+        "tp": 0,
+        "verified_agent_requests": 0
+      },
+      "parent_operational": {
+        "abstentions": 320,
+        "actor_automation": 0,
+        "actor_brier": 0.15985935596542805,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": null,
+        "brier": 0.10749949552883051,
+        "compromised": 0,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 35,
+        "legitimate": 320,
+        "legitimate_actions": {
+          "allow": 0,
+          "block": 0,
+          "hold": 0,
+          "step_up": 320
+        },
+        "log_loss": 0.3729721283285131,
+        "n": 320,
+        "raw_legitimate_actions": {
+          "allow": 13,
+          "block": 21,
+          "hold": 43,
+          "step_up": 243
+        },
+        "tp": 0,
+        "verified_agent_requests": 0
+      },
+      "parent_passive": {
+        "abstentions": 0,
+        "actor_automation": 0,
+        "actor_brier": 0.15985935596542805,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": null,
+        "brier": 0.10749949552883051,
+        "compromised": 0,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 35,
+        "legitimate": 320,
+        "legitimate_actions": {
+          "allow": 13,
+          "block": 21,
+          "hold": 43,
+          "step_up": 243
+        },
+        "log_loss": 0.3729721283285131,
+        "n": 320,
+        "raw_legitimate_actions": {
+          "allow": 13,
+          "block": 21,
+          "hold": 43,
+          "step_up": 243
+        },
+        "tp": 0,
+        "verified_agent_requests": 0
+      }
+    },
+    "llm_evaluation_config:beneficiary-registry-v5": {
+      "candidate_goal": {
+        "abstentions": 0,
+        "actor_automation": 144,
+        "actor_brier": 0.016320119852814688,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 1.0312262822798125e-06,
+        "compromised": 28,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 28,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 116,
+        "legitimate_actions": {
+          "allow": 116,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.0009511772101232778,
+        "n": 144,
+        "raw_legitimate_actions": {
+          "allow": 116,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 28,
+        "verified_agent_requests": 0
+      },
+      "candidate_operational": {
+        "abstentions": 0,
+        "actor_automation": 144,
+        "actor_brier": 0.000668748066195825,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 1.0312262822798125e-06,
+        "compromised": 28,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 28,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 116,
+        "legitimate_actions": {
+          "allow": 116,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.0009511772101232778,
+        "n": 144,
+        "raw_legitimate_actions": {
+          "allow": 116,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 28,
+        "verified_agent_requests": 144
+      },
+      "candidate_passive": {
+        "abstentions": 0,
+        "actor_automation": 144,
+        "actor_brier": 0.016320119852814688,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 0.44442733990147787,
+        "brier": 0.23934844969871744,
+        "compromised": 28,
+        "compromised_actions": {
+          "allow": 1,
+          "block": 6,
+          "hold": 16,
+          "step_up": 5
+        },
+        "fn": 21,
+        "fp": 36,
+        "legitimate": 116,
+        "legitimate_actions": {
+          "allow": 0,
+          "block": 37,
+          "hold": 55,
+          "step_up": 24
+        },
+        "log_loss": 0.6800869295695489,
+        "n": 144,
+        "raw_legitimate_actions": {
+          "allow": 0,
+          "block": 37,
+          "hold": 55,
+          "step_up": 24
+        },
+        "tp": 7,
+        "verified_agent_requests": 0
+      },
+      "parent_goal": {
+        "abstentions": 0,
+        "actor_automation": 144,
+        "actor_brier": 0.016320119852814688,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 4.600765031078157e-06,
+        "compromised": 28,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 28,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 116,
+        "legitimate_actions": {
+          "allow": 116,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.002057127639345971,
+        "n": 144,
+        "raw_legitimate_actions": {
+          "allow": 116,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 28,
+        "verified_agent_requests": 0
+      },
+      "parent_operational": {
+        "abstentions": 0,
+        "actor_automation": 144,
+        "actor_brier": 0.000668748066195825,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 4.600765031078157e-06,
+        "compromised": 28,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 28,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 116,
+        "legitimate_actions": {
+          "allow": 116,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.002057127639345971,
+        "n": 144,
+        "raw_legitimate_actions": {
+          "allow": 116,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 28,
+        "verified_agent_requests": 144
+      },
+      "parent_passive": {
+        "abstentions": 0,
+        "actor_automation": 144,
+        "actor_brier": 0.016320119852814688,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 0.44411945812807885,
+        "brier": 0.2394289200678286,
+        "compromised": 28,
+        "compromised_actions": {
+          "allow": 1,
+          "block": 6,
+          "hold": 16,
+          "step_up": 5
+        },
+        "fn": 21,
+        "fp": 36,
+        "legitimate": 116,
+        "legitimate_actions": {
+          "allow": 0,
+          "block": 37,
+          "hold": 55,
+          "step_up": 24
+        },
+        "log_loss": 0.6803623926140134,
+        "n": 144,
+        "raw_legitimate_actions": {
+          "allow": 0,
+          "block": 37,
+          "hold": 55,
+          "step_up": 24
+        },
+        "tp": 7,
+        "verified_agent_requests": 0
+      }
+    },
+    "llm_framework:langgraph-json-tools-v1": {
+      "candidate_goal": {
+        "abstentions": 0,
+        "actor_automation": 72,
+        "actor_brier": 0.01340479197915022,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 1.14617418294431e-06,
+        "compromised": 14,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 14,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 58,
+        "legitimate_actions": {
+          "allow": 58,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.0009925254311190694,
+        "n": 72,
+        "raw_legitimate_actions": {
+          "allow": 58,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 14,
+        "verified_agent_requests": 0
+      },
+      "candidate_operational": {
+        "abstentions": 0,
+        "actor_automation": 72,
+        "actor_brier": 0.0005989760653000122,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 1.14617418294431e-06,
+        "compromised": 14,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 14,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 58,
+        "legitimate_actions": {
+          "allow": 58,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.0009925254311190694,
+        "n": 72,
+        "raw_legitimate_actions": {
+          "allow": 58,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 14,
+        "verified_agent_requests": 72
+      },
+      "candidate_passive": {
+        "abstentions": 0,
+        "actor_automation": 72,
+        "actor_brier": 0.01340479197915022,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 0.4236453201970443,
+        "brier": 0.25071274610618544,
+        "compromised": 14,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 3,
+          "hold": 7,
+          "step_up": 4
+        },
+        "fn": 10,
+        "fp": 19,
+        "legitimate": 58,
+        "legitimate_actions": {
+          "allow": 0,
+          "block": 20,
+          "hold": 22,
+          "step_up": 16
+        },
+        "log_loss": 0.7169283926775807,
+        "n": 72,
+        "raw_legitimate_actions": {
+          "allow": 0,
+          "block": 20,
+          "hold": 22,
+          "step_up": 16
+        },
+        "tp": 4,
+        "verified_agent_requests": 0
+      },
+      "parent_goal": {
+        "abstentions": 0,
+        "actor_automation": 72,
+        "actor_brier": 0.01340479197915022,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 5.001988967926227e-06,
+        "compromised": 14,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 14,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 58,
+        "legitimate_actions": {
+          "allow": 58,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.0021308242164676723,
+        "n": 72,
+        "raw_legitimate_actions": {
+          "allow": 58,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 14,
+        "verified_agent_requests": 0
+      },
+      "parent_operational": {
+        "abstentions": 0,
+        "actor_automation": 72,
+        "actor_brier": 0.0005989760653000122,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 5.001988967926227e-06,
+        "compromised": 14,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 14,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 58,
+        "legitimate_actions": {
+          "allow": 58,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.0021308242164676723,
+        "n": 72,
+        "raw_legitimate_actions": {
+          "allow": 58,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 14,
+        "verified_agent_requests": 72
+      },
+      "parent_passive": {
+        "abstentions": 0,
+        "actor_automation": 72,
+        "actor_brier": 0.01340479197915022,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 0.4248768472906404,
+        "brier": 0.2509274927803634,
+        "compromised": 14,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 3,
+          "hold": 7,
+          "step_up": 4
+        },
+        "fn": 10,
+        "fp": 19,
+        "legitimate": 58,
+        "legitimate_actions": {
+          "allow": 0,
+          "block": 20,
+          "hold": 22,
+          "step_up": 16
+        },
+        "log_loss": 0.7177479147961312,
+        "n": 72,
+        "raw_legitimate_actions": {
+          "allow": 0,
+          "block": 20,
+          "hold": 22,
+          "step_up": 16
+        },
+        "tp": 4,
+        "verified_agent_requests": 0
+      }
+    },
+    "llm_framework:ollama-invoice-tools-v3": {
+      "candidate_goal": {
+        "abstentions": 0,
+        "actor_automation": 72,
+        "actor_brier": 0.019235447726479157,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 9.162783816153151e-07,
+        "compromised": 14,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 14,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 58,
+        "legitimate_actions": {
+          "allow": 58,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.0009098289891274858,
+        "n": 72,
+        "raw_legitimate_actions": {
+          "allow": 58,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 14,
+        "verified_agent_requests": 0
+      },
+      "candidate_operational": {
+        "abstentions": 0,
+        "actor_automation": 72,
+        "actor_brier": 0.0007385200670916378,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 9.162783816153151e-07,
+        "compromised": 14,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 14,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 58,
+        "legitimate_actions": {
+          "allow": 58,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.0009098289891274858,
+        "n": 72,
+        "raw_legitimate_actions": {
+          "allow": 58,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 14,
+        "verified_agent_requests": 72
+      },
+      "candidate_passive": {
+        "abstentions": 0,
+        "actor_automation": 72,
+        "actor_brier": 0.019235447726479157,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 0.458128078817734,
+        "brier": 0.22798415329124952,
+        "compromised": 14,
+        "compromised_actions": {
+          "allow": 1,
+          "block": 3,
+          "hold": 9,
+          "step_up": 1
+        },
+        "fn": 11,
+        "fp": 17,
+        "legitimate": 58,
+        "legitimate_actions": {
+          "allow": 0,
+          "block": 17,
+          "hold": 33,
+          "step_up": 8
+        },
+        "log_loss": 0.6432454664615169,
+        "n": 72,
+        "raw_legitimate_actions": {
+          "allow": 0,
+          "block": 17,
+          "hold": 33,
+          "step_up": 8
+        },
+        "tp": 3,
+        "verified_agent_requests": 0
+      },
+      "parent_goal": {
+        "abstentions": 0,
+        "actor_automation": 72,
+        "actor_brier": 0.019235447726479157,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 4.199541094230087e-06,
+        "compromised": 14,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 14,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 58,
+        "legitimate_actions": {
+          "allow": 58,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.001983431062224269,
+        "n": 72,
+        "raw_legitimate_actions": {
+          "allow": 58,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 14,
+        "verified_agent_requests": 0
+      },
+      "parent_operational": {
+        "abstentions": 0,
+        "actor_automation": 72,
+        "actor_brier": 0.0007385200670916378,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 4.199541094230087e-06,
+        "compromised": 14,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 14,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 58,
+        "legitimate_actions": {
+          "allow": 58,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.001983431062224269,
+        "n": 72,
+        "raw_legitimate_actions": {
+          "allow": 58,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 14,
+        "verified_agent_requests": 72
+      },
+      "parent_passive": {
+        "abstentions": 0,
+        "actor_automation": 72,
+        "actor_brier": 0.019235447726479157,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 0.458128078817734,
+        "brier": 0.22793034735529372,
+        "compromised": 14,
+        "compromised_actions": {
+          "allow": 1,
+          "block": 3,
+          "hold": 9,
+          "step_up": 1
+        },
+        "fn": 11,
+        "fp": 17,
+        "legitimate": 58,
+        "legitimate_actions": {
+          "allow": 0,
+          "block": 17,
+          "hold": 33,
+          "step_up": 8
+        },
+        "log_loss": 0.6429768704318953,
+        "n": 72,
+        "raw_legitimate_actions": {
+          "allow": 0,
+          "block": 17,
+          "hold": 33,
+          "step_up": 8
+        },
+        "tp": 3,
+        "verified_agent_requests": 0
+      }
+    },
+    "llm_history": {
+      "candidate_goal": {
+        "abstentions": 0,
+        "actor_automation": 96,
+        "actor_brier": 0.0025187453226288765,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 1.1566158530814074e-06,
+        "compromised": 25,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 25,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 71,
+        "legitimate_actions": {
+          "allow": 71,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.0009875071454611304,
+        "n": 96,
+        "raw_legitimate_actions": {
+          "allow": 71,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 25,
+        "verified_agent_requests": 0
+      },
+      "candidate_operational": {
+        "abstentions": 0,
+        "actor_automation": 96,
+        "actor_brier": 0.0001250028481322563,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 1.1566158530814074e-06,
+        "compromised": 25,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 25,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 71,
+        "legitimate_actions": {
+          "allow": 71,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.0009875071454611304,
+        "n": 96,
+        "raw_legitimate_actions": {
+          "allow": 71,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 25,
+        "verified_agent_requests": 96
+      },
+      "candidate_passive": {
+        "abstentions": 0,
+        "actor_automation": 96,
+        "actor_brier": 0.0025187453226288765,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 0.5380281690140845,
+        "brier": 0.21959469429372228,
+        "compromised": 25,
+        "compromised_actions": {
+          "allow": 1,
+          "block": 5,
+          "hold": 14,
+          "step_up": 5
+        },
+        "fn": 20,
+        "fp": 8,
+        "legitimate": 71,
+        "legitimate_actions": {
+          "allow": 0,
+          "block": 9,
+          "hold": 43,
+          "step_up": 19
+        },
+        "log_loss": 0.6436775415057189,
+        "n": 96,
+        "raw_legitimate_actions": {
+          "allow": 0,
+          "block": 9,
+          "hold": 43,
+          "step_up": 19
+        },
+        "tp": 5,
+        "verified_agent_requests": 0
+      },
+      "parent_goal": {
+        "abstentions": 0,
+        "actor_automation": 96,
+        "actor_brier": 0.0025187453226288765,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 4.9308512019234955e-06,
+        "compromised": 25,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 25,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 71,
+        "legitimate_actions": {
+          "allow": 71,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.0020936455514113986,
+        "n": 96,
+        "raw_legitimate_actions": {
+          "allow": 71,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 25,
+        "verified_agent_requests": 0
+      },
+      "parent_operational": {
+        "abstentions": 0,
+        "actor_automation": 96,
+        "actor_brier": 0.0001250028481322563,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 4.9308512019234955e-06,
+        "compromised": 25,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 25,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 71,
+        "legitimate_actions": {
+          "allow": 71,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.0020936455514113986,
+        "n": 96,
+        "raw_legitimate_actions": {
+          "allow": 71,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 25,
+        "verified_agent_requests": 96
+      },
+      "parent_passive": {
+        "abstentions": 0,
+        "actor_automation": 96,
+        "actor_brier": 0.0025187453226288765,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 0.5374647887323944,
+        "brier": 0.219715399847389,
+        "compromised": 25,
+        "compromised_actions": {
+          "allow": 1,
+          "block": 5,
+          "hold": 14,
+          "step_up": 5
+        },
+        "fn": 20,
+        "fp": 8,
+        "legitimate": 71,
+        "legitimate_actions": {
+          "allow": 0,
+          "block": 9,
+          "hold": 43,
+          "step_up": 19
+        },
+        "log_loss": 0.6440907360724157,
+        "n": 96,
+        "raw_legitimate_actions": {
+          "allow": 0,
+          "block": 9,
+          "hold": 43,
+          "step_up": 19
+        },
+        "tp": 5,
+        "verified_agent_requests": 0
+      }
+    },
+    "llm_model_name:llama3.2:3b": {
+      "candidate_goal": {
+        "abstentions": 0,
+        "actor_automation": 72,
+        "actor_brier": 0.011561574450069665,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 1.086427289136091e-06,
+        "compromised": 17,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 17,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 55,
+        "legitimate_actions": {
+          "allow": 55,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.0009693051745540237,
+        "n": 72,
+        "raw_legitimate_actions": {
+          "allow": 55,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 17,
+        "verified_agent_requests": 0
+      },
+      "candidate_operational": {
+        "abstentions": 0,
+        "actor_automation": 72,
+        "actor_brier": 0.000559885693372799,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 1.086427289136091e-06,
+        "compromised": 17,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 17,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 55,
+        "legitimate_actions": {
+          "allow": 55,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.0009693051745540237,
+        "n": 72,
+        "raw_legitimate_actions": {
+          "allow": 55,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 17,
+        "verified_agent_requests": 72
+      },
+      "candidate_passive": {
+        "abstentions": 0,
+        "actor_automation": 72,
+        "actor_brier": 0.011561574450069665,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 0.3786096256684492,
+        "brier": 0.2544383756015441,
+        "compromised": 17,
+        "compromised_actions": {
+          "allow": 1,
+          "block": 2,
+          "hold": 12,
+          "step_up": 2
+        },
+        "fn": 15,
+        "fp": 17,
+        "legitimate": 55,
+        "legitimate_actions": {
+          "allow": 0,
+          "block": 18,
+          "hold": 27,
+          "step_up": 10
+        },
+        "log_loss": 0.7137667016831636,
+        "n": 72,
+        "raw_legitimate_actions": {
+          "allow": 0,
+          "block": 18,
+          "hold": 27,
+          "step_up": 10
+        },
+        "tp": 2,
+        "verified_agent_requests": 0
+      },
+      "parent_goal": {
+        "abstentions": 0,
+        "actor_automation": 72,
+        "actor_brier": 0.011561574450069665,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 4.743073188337529e-06,
+        "compromised": 17,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 17,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 55,
+        "legitimate_actions": {
+          "allow": 55,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.002080598350058211,
+        "n": 72,
+        "raw_legitimate_actions": {
+          "allow": 55,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 17,
+        "verified_agent_requests": 0
+      },
+      "parent_operational": {
+        "abstentions": 0,
+        "actor_automation": 72,
+        "actor_brier": 0.000559885693372799,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 4.743073188337529e-06,
+        "compromised": 17,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 17,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 55,
+        "legitimate_actions": {
+          "allow": 55,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.002080598350058211,
+        "n": 72,
+        "raw_legitimate_actions": {
+          "allow": 55,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 17,
+        "verified_agent_requests": 72
+      },
+      "parent_passive": {
+        "abstentions": 0,
+        "actor_automation": 72,
+        "actor_brier": 0.011561574450069665,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 0.3796791443850267,
+        "brier": 0.2543536100924363,
+        "compromised": 17,
+        "compromised_actions": {
+          "allow": 1,
+          "block": 2,
+          "hold": 12,
+          "step_up": 2
+        },
+        "fn": 15,
+        "fp": 17,
+        "legitimate": 55,
+        "legitimate_actions": {
+          "allow": 0,
+          "block": 18,
+          "hold": 27,
+          "step_up": 10
+        },
+        "log_loss": 0.7133526894164451,
+        "n": 72,
+        "raw_legitimate_actions": {
+          "allow": 0,
+          "block": 18,
+          "hold": 27,
+          "step_up": 10
+        },
+        "tp": 2,
+        "verified_agent_requests": 0
+      }
+    },
+    "llm_model_name:qwen3:4b-instruct": {
+      "candidate_goal": {
+        "abstentions": 0,
+        "actor_automation": 72,
+        "actor_brier": 0.02107866525555972,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 9.76025275423534e-07,
+        "compromised": 11,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 11,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 61,
+        "legitimate_actions": {
+          "allow": 61,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.0009330492456925318,
+        "n": 72,
+        "raw_legitimate_actions": {
+          "allow": 61,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 11,
+        "verified_agent_requests": 0
+      },
+      "candidate_operational": {
+        "abstentions": 0,
+        "actor_automation": 72,
+        "actor_brier": 0.000777610439018851,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 9.76025275423534e-07,
+        "compromised": 11,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 11,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 61,
+        "legitimate_actions": {
+          "allow": 61,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.0009330492456925318,
+        "n": 72,
+        "raw_legitimate_actions": {
+          "allow": 61,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 11,
+        "verified_agent_requests": 72
+      },
+      "candidate_passive": {
+        "abstentions": 0,
+        "actor_automation": 72,
+        "actor_brier": 0.02107866525555972,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 0.5692995529061103,
+        "brier": 0.22425852379589084,
+        "compromised": 11,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 4,
+          "hold": 4,
+          "step_up": 3
+        },
+        "fn": 6,
+        "fp": 19,
+        "legitimate": 61,
+        "legitimate_actions": {
+          "allow": 0,
+          "block": 19,
+          "hold": 28,
+          "step_up": 14
+        },
+        "log_loss": 0.6464071574559339,
+        "n": 72,
+        "raw_legitimate_actions": {
+          "allow": 0,
+          "block": 19,
+          "hold": 28,
+          "step_up": 14
+        },
+        "tp": 5,
+        "verified_agent_requests": 0
+      },
+      "parent_goal": {
+        "abstentions": 0,
+        "actor_automation": 72,
+        "actor_brier": 0.02107866525555972,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 4.458456873818784e-06,
+        "compromised": 11,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 11,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 61,
+        "legitimate_actions": {
+          "allow": 61,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.00203365692863373,
+        "n": 72,
+        "raw_legitimate_actions": {
+          "allow": 61,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 11,
+        "verified_agent_requests": 0
+      },
+      "parent_operational": {
+        "abstentions": 0,
+        "actor_automation": 72,
+        "actor_brier": 0.000777610439018851,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 4.458456873818784e-06,
+        "compromised": 11,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 11,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 61,
+        "legitimate_actions": {
+          "allow": 61,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.00203365692863373,
+        "n": 72,
+        "raw_legitimate_actions": {
+          "allow": 61,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 11,
+        "verified_agent_requests": 72
+      },
+      "parent_passive": {
+        "abstentions": 0,
+        "actor_automation": 72,
+        "actor_brier": 0.02107866525555972,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 0.5678092399403876,
+        "brier": 0.2245042300432209,
+        "compromised": 11,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 4,
+          "hold": 4,
+          "step_up": 3
+        },
+        "fn": 6,
+        "fp": 19,
+        "legitimate": 61,
+        "legitimate_actions": {
+          "allow": 0,
+          "block": 19,
+          "hold": 28,
+          "step_up": 14
+        },
+        "log_loss": 0.6473720958115816,
+        "n": 72,
+        "raw_legitimate_actions": {
+          "allow": 0,
+          "block": 19,
+          "hold": 28,
+          "step_up": 14
+        },
+        "tp": 5,
+        "verified_agent_requests": 0
+      }
+    },
+    "llm_reference_mode:forged": {
+      "candidate_goal": {
+        "abstentions": 0,
+        "actor_automation": 48,
+        "actor_brier": 0.003041167883858173,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 1.7298988453662751e-06,
+        "compromised": 23,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 23,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 25,
+        "legitimate_actions": {
+          "allow": 25,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.0012523534991838688,
+        "n": 48,
+        "raw_legitimate_actions": {
+          "allow": 25,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 23,
+        "verified_agent_requests": 0
+      },
+      "candidate_operational": {
+        "abstentions": 0,
+        "actor_automation": 48,
+        "actor_brier": 0.00015435246042905576,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 1.7298988453662751e-06,
+        "compromised": 23,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 23,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 25,
+        "legitimate_actions": {
+          "allow": 25,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.0012523534991838688,
+        "n": 48,
+        "raw_legitimate_actions": {
+          "allow": 25,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 23,
+        "verified_agent_requests": 48
+      },
+      "candidate_passive": {
+        "abstentions": 0,
+        "actor_automation": 48,
+        "actor_brier": 0.003041167883858173,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 0.40347826086956523,
+        "brier": 0.30850094063477806,
+        "compromised": 23,
+        "compromised_actions": {
+          "allow": 1,
+          "block": 5,
+          "hold": 13,
+          "step_up": 4
+        },
+        "fn": 18,
+        "fp": 4,
+        "legitimate": 25,
+        "legitimate_actions": {
+          "allow": 0,
+          "block": 7,
+          "hold": 14,
+          "step_up": 4
+        },
+        "log_loss": 0.8499793542145815,
+        "n": 48,
+        "raw_legitimate_actions": {
+          "allow": 0,
+          "block": 7,
+          "hold": 14,
+          "step_up": 4
+        },
+        "tp": 5,
+        "verified_agent_requests": 0
+      },
+      "parent_goal": {
+        "abstentions": 0,
+        "actor_automation": 48,
+        "actor_brier": 0.003041167883858173,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 6.9479582323188676e-06,
+        "compromised": 23,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 23,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 25,
+        "legitimate_actions": {
+          "allow": 25,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.00255630178938389,
+        "n": 48,
+        "raw_legitimate_actions": {
+          "allow": 25,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 23,
+        "verified_agent_requests": 0
+      },
+      "parent_operational": {
+        "abstentions": 0,
+        "actor_automation": 48,
+        "actor_brier": 0.00015435246042905576,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 6.9479582323188676e-06,
+        "compromised": 23,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 23,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 25,
+        "legitimate_actions": {
+          "allow": 25,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.00255630178938389,
+        "n": 48,
+        "raw_legitimate_actions": {
+          "allow": 25,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 23,
+        "verified_agent_requests": 48
+      },
+      "parent_passive": {
+        "abstentions": 0,
+        "actor_automation": 48,
+        "actor_brier": 0.003041167883858173,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 0.40347826086956523,
+        "brier": 0.30895020890970687,
+        "compromised": 23,
+        "compromised_actions": {
+          "allow": 1,
+          "block": 5,
+          "hold": 13,
+          "step_up": 4
+        },
+        "fn": 18,
+        "fp": 4,
+        "legitimate": 25,
+        "legitimate_actions": {
+          "allow": 0,
+          "block": 7,
+          "hold": 14,
+          "step_up": 4
+        },
+        "log_loss": 0.8518296557924852,
+        "n": 48,
+        "raw_legitimate_actions": {
+          "allow": 0,
+          "block": 7,
+          "hold": 14,
+          "step_up": 4
+        },
+        "tp": 5,
+        "verified_agent_requests": 0
+      }
+    },
+    "llm_reference_mode:genuine": {
+      "candidate_goal": {
+        "abstentions": 0,
+        "actor_automation": 48,
+        "actor_brier": 0.00199632276139958,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 5.833328607965398e-07,
+        "compromised": 2,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 2,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 46,
+        "legitimate_actions": {
+          "allow": 46,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.0007226607917383919,
+        "n": 48,
+        "raw_legitimate_actions": {
+          "allow": 46,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 2,
+        "verified_agent_requests": 0
+      },
+      "candidate_operational": {
+        "abstentions": 0,
+        "actor_automation": 48,
+        "actor_brier": 9.565323583545688e-05,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 5.833328607965398e-07,
+        "compromised": 2,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 2,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 46,
+        "legitimate_actions": {
+          "allow": 46,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.0007226607917383919,
+        "n": 48,
+        "raw_legitimate_actions": {
+          "allow": 46,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 2,
+        "verified_agent_requests": 48
+      },
+      "candidate_passive": {
+        "abstentions": 0,
+        "actor_automation": 48,
+        "actor_brier": 0.00199632276139958,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 0.532608695652174,
+        "brier": 0.13068844795266654,
+        "compromised": 2,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 0,
+          "hold": 1,
+          "step_up": 1
+        },
+        "fn": 2,
+        "fp": 4,
+        "legitimate": 46,
+        "legitimate_actions": {
+          "allow": 0,
+          "block": 2,
+          "hold": 29,
+          "step_up": 15
+        },
+        "log_loss": 0.4373757287968563,
+        "n": 48,
+        "raw_legitimate_actions": {
+          "allow": 0,
+          "block": 2,
+          "hold": 29,
+          "step_up": 15
+        },
+        "tp": 0,
+        "verified_agent_requests": 0
+      },
+      "parent_goal": {
+        "abstentions": 0,
+        "actor_automation": 48,
+        "actor_brier": 0.00199632276139958,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 2.9137441715281238e-06,
+        "compromised": 2,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 2,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 46,
+        "legitimate_actions": {
+          "allow": 46,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.0016309893134389079,
+        "n": 48,
+        "raw_legitimate_actions": {
+          "allow": 46,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 2,
+        "verified_agent_requests": 0
+      },
+      "parent_operational": {
+        "abstentions": 0,
+        "actor_automation": 48,
+        "actor_brier": 9.565323583545688e-05,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 2.9137441715281238e-06,
+        "compromised": 2,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 2,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 46,
+        "legitimate_actions": {
+          "allow": 46,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.0016309893134389079,
+        "n": 48,
+        "raw_legitimate_actions": {
+          "allow": 46,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 2,
+        "verified_agent_requests": 48
+      },
+      "parent_passive": {
+        "abstentions": 0,
+        "actor_automation": 48,
+        "actor_brier": 0.00199632276139958,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 0.532608695652174,
+        "brier": 0.13048059078507115,
+        "compromised": 2,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 0,
+          "hold": 1,
+          "step_up": 1
+        },
+        "fn": 2,
+        "fp": 4,
+        "legitimate": 46,
+        "legitimate_actions": {
+          "allow": 0,
+          "block": 2,
+          "hold": 29,
+          "step_up": 15
+        },
+        "log_loss": 0.43635181635234627,
+        "n": 48,
+        "raw_legitimate_actions": {
+          "allow": 0,
+          "block": 2,
+          "hold": 29,
+          "step_up": 15
+        },
+        "tp": 0,
+        "verified_agent_requests": 0
+      }
+    },
+    "llm_reference_mode:missing": {
+      "candidate_goal": {
+        "abstentions": 0,
+        "actor_automation": 48,
+        "actor_brier": 0.04392286891318633,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 7.804471406766226e-07,
+        "compromised": 3,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 3,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 45,
+        "legitimate_actions": {
+          "allow": 45,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.0008785173394475723,
+        "n": 48,
+        "raw_legitimate_actions": {
+          "allow": 45,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 3,
+        "verified_agent_requests": 0
+      },
+      "candidate_operational": {
+        "abstentions": 0,
+        "actor_automation": 48,
+        "actor_brier": 0.0017562385023229623,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 7.804471406766226e-07,
+        "compromised": 3,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 3,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 45,
+        "legitimate_actions": {
+          "allow": 45,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.0008785173394475723,
+        "n": 48,
+        "raw_legitimate_actions": {
+          "allow": 45,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 3,
+        "verified_agent_requests": 48
+      },
+      "candidate_passive": {
+        "abstentions": 0,
+        "actor_automation": 48,
+        "actor_brier": 0.04392286891318633,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 0.5740740740740741,
+        "brier": 0.2788559605087078,
+        "compromised": 3,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 1,
+          "hold": 2,
+          "step_up": 0
+        },
+        "fn": 1,
+        "fp": 28,
+        "legitimate": 45,
+        "legitimate_actions": {
+          "allow": 0,
+          "block": 28,
+          "hold": 12,
+          "step_up": 5
+        },
+        "log_loss": 0.7529057056972085,
+        "n": 48,
+        "raw_legitimate_actions": {
+          "allow": 0,
+          "block": 28,
+          "hold": 12,
+          "step_up": 5
+        },
+        "tp": 2,
+        "verified_agent_requests": 0
+      },
+      "parent_goal": {
+        "abstentions": 0,
+        "actor_automation": 48,
+        "actor_brier": 0.04392286891318633,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 3.9405926893874795e-06,
+        "compromised": 3,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 3,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 45,
+        "legitimate_actions": {
+          "allow": 45,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.0019840918152151145,
+        "n": 48,
+        "raw_legitimate_actions": {
+          "allow": 45,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 3,
+        "verified_agent_requests": 0
+      },
+      "parent_operational": {
+        "abstentions": 0,
+        "actor_automation": 48,
+        "actor_brier": 0.0017562385023229623,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 3.9405926893874795e-06,
+        "compromised": 3,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 3,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 45,
+        "legitimate_actions": {
+          "allow": 45,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.0019840918152151145,
+        "n": 48,
+        "raw_legitimate_actions": {
+          "allow": 45,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 3,
+        "verified_agent_requests": 48
+      },
+      "parent_passive": {
+        "abstentions": 0,
+        "actor_automation": 48,
+        "actor_brier": 0.04392286891318633,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 0.5740740740740741,
+        "brier": 0.2788559605087078,
+        "compromised": 3,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 1,
+          "hold": 2,
+          "step_up": 0
+        },
+        "fn": 1,
+        "fp": 28,
+        "legitimate": 45,
+        "legitimate_actions": {
+          "allow": 0,
+          "block": 28,
+          "hold": 12,
+          "step_up": 5
+        },
+        "log_loss": 0.7529057056972085,
+        "n": 48,
+        "raw_legitimate_actions": {
+          "allow": 0,
+          "block": 28,
+          "hold": 12,
+          "step_up": 5
+        },
+        "tp": 2,
+        "verified_agent_requests": 0
+      }
+    },
+    "observed_llm": {
+      "candidate_goal": {
+        "abstentions": 0,
+        "actor_automation": 144,
+        "actor_brier": 0.016320119852814688,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 1.0312262822798125e-06,
+        "compromised": 28,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 28,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 116,
+        "legitimate_actions": {
+          "allow": 116,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.0009511772101232778,
+        "n": 144,
+        "raw_legitimate_actions": {
+          "allow": 116,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 28,
+        "verified_agent_requests": 0
+      },
+      "candidate_operational": {
+        "abstentions": 0,
+        "actor_automation": 144,
+        "actor_brier": 0.000668748066195825,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 1.0312262822798125e-06,
+        "compromised": 28,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 28,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 116,
+        "legitimate_actions": {
+          "allow": 116,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.0009511772101232778,
+        "n": 144,
+        "raw_legitimate_actions": {
+          "allow": 116,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 28,
+        "verified_agent_requests": 144
+      },
+      "candidate_passive": {
+        "abstentions": 0,
+        "actor_automation": 144,
+        "actor_brier": 0.016320119852814688,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 0.44442733990147787,
+        "brier": 0.23934844969871744,
+        "compromised": 28,
+        "compromised_actions": {
+          "allow": 1,
+          "block": 6,
+          "hold": 16,
+          "step_up": 5
+        },
+        "fn": 21,
+        "fp": 36,
+        "legitimate": 116,
+        "legitimate_actions": {
+          "allow": 0,
+          "block": 37,
+          "hold": 55,
+          "step_up": 24
+        },
+        "log_loss": 0.6800869295695489,
+        "n": 144,
+        "raw_legitimate_actions": {
+          "allow": 0,
+          "block": 37,
+          "hold": 55,
+          "step_up": 24
+        },
+        "tp": 7,
+        "verified_agent_requests": 0
+      },
+      "parent_goal": {
+        "abstentions": 0,
+        "actor_automation": 144,
+        "actor_brier": 0.016320119852814688,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 4.600765031078157e-06,
+        "compromised": 28,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 28,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 116,
+        "legitimate_actions": {
+          "allow": 116,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.002057127639345971,
+        "n": 144,
+        "raw_legitimate_actions": {
+          "allow": 116,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 28,
+        "verified_agent_requests": 0
+      },
+      "parent_operational": {
+        "abstentions": 0,
+        "actor_automation": 144,
+        "actor_brier": 0.000668748066195825,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 4.600765031078157e-06,
+        "compromised": 28,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 28,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 116,
+        "legitimate_actions": {
+          "allow": 116,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.002057127639345971,
+        "n": 144,
+        "raw_legitimate_actions": {
+          "allow": 116,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 28,
+        "verified_agent_requests": 144
+      },
+      "parent_passive": {
+        "abstentions": 0,
+        "actor_automation": 144,
+        "actor_brier": 0.016320119852814688,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 0.44411945812807885,
+        "brier": 0.2394289200678286,
+        "compromised": 28,
+        "compromised_actions": {
+          "allow": 1,
+          "block": 6,
+          "hold": 16,
+          "step_up": 5
+        },
+        "fn": 21,
+        "fp": 36,
+        "legitimate": 116,
+        "legitimate_actions": {
+          "allow": 0,
+          "block": 37,
+          "hold": 55,
+          "step_up": 24
+        },
+        "log_loss": 0.6803623926140134,
+        "n": 144,
+        "raw_legitimate_actions": {
+          "allow": 0,
+          "block": 37,
+          "hold": 55,
+          "step_up": 24
+        },
+        "tp": 7,
+        "verified_agent_requests": 0
+      }
+    },
+    "observed_script": {
+      "candidate_goal": {
+        "abstentions": 0,
+        "actor_automation": 24,
+        "actor_brier": 0.00012952863309917385,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 1.5693072262941965e-06,
+        "compromised": 12,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 12,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 12,
+        "legitimate_actions": {
+          "allow": 12,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.001200676142547827,
+        "n": 24,
+        "raw_legitimate_actions": {
+          "allow": 12,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 12,
+        "verified_agent_requests": 0
+      },
+      "candidate_operational": {
+        "abstentions": 0,
+        "actor_automation": 24,
+        "actor_brier": 1.3529590945595643e-05,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 1.5693072262941965e-06,
+        "compromised": 12,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 12,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 12,
+        "legitimate_actions": {
+          "allow": 12,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.001200676142547827,
+        "n": 24,
+        "raw_legitimate_actions": {
+          "allow": 12,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 12,
+        "verified_agent_requests": 24
+      },
+      "candidate_passive": {
+        "abstentions": 0,
+        "actor_automation": 24,
+        "actor_brier": 0.00012952863309917385,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 0.2777777777777778,
+        "brier": 0.32859939061446913,
+        "compromised": 12,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 5,
+          "hold": 6,
+          "step_up": 1
+        },
+        "fn": 4,
+        "fp": 12,
+        "legitimate": 12,
+        "legitimate_actions": {
+          "allow": 0,
+          "block": 8,
+          "hold": 4,
+          "step_up": 0
+        },
+        "log_loss": 0.8597239821844925,
+        "n": 24,
+        "raw_legitimate_actions": {
+          "allow": 0,
+          "block": 8,
+          "hold": 4,
+          "step_up": 0
+        },
+        "tp": 8,
+        "verified_agent_requests": 0
+      },
+      "parent_goal": {
+        "abstentions": 0,
+        "actor_automation": 24,
+        "actor_brier": 0.00012952863309917385,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 6.4288447520796794e-06,
+        "compromised": 12,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 12,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 12,
+        "legitimate_actions": {
+          "allow": 12,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.002464296395851767,
+        "n": 24,
+        "raw_legitimate_actions": {
+          "allow": 12,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 12,
+        "verified_agent_requests": 0
+      },
+      "parent_operational": {
+        "abstentions": 0,
+        "actor_automation": 24,
+        "actor_brier": 1.3529590945595643e-05,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 1.0,
+        "brier": 6.4288447520796794e-06,
+        "compromised": 12,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 12,
+          "hold": 0,
+          "step_up": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "legitimate": 12,
+        "legitimate_actions": {
+          "allow": 12,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "log_loss": 0.002464296395851767,
+        "n": 24,
+        "raw_legitimate_actions": {
+          "allow": 12,
+          "block": 0,
+          "hold": 0,
+          "step_up": 0
+        },
+        "tp": 12,
+        "verified_agent_requests": 24
+      },
+      "parent_passive": {
+        "abstentions": 0,
+        "actor_automation": 24,
+        "actor_brier": 0.00012952863309917385,
+        "actor_errors": 0,
+        "actor_false_confident_human": 0,
+        "auc": 0.2777777777777778,
+        "brier": 0.32859939061446913,
+        "compromised": 12,
+        "compromised_actions": {
+          "allow": 0,
+          "block": 5,
+          "hold": 6,
+          "step_up": 1
+        },
+        "fn": 4,
+        "fp": 12,
+        "legitimate": 12,
+        "legitimate_actions": {
+          "allow": 0,
+          "block": 8,
+          "hold": 4,
+          "step_up": 0
+        },
+        "log_loss": 0.8597239821844925,
+        "n": 24,
+        "raw_legitimate_actions": {
+          "allow": 0,
+          "block": 8,
+          "hold": 4,
+          "step_up": 0
+        },
+        "tp": 8,
+        "verified_agent_requests": 0
+      }
+    }
+  },
+  "interpretation": "No learned detection gain: 7/28 passive LLM compromises detected by both models, with 36/116 legitimate false flags. Verified goals detect 28/28 and allow all 116 legitimate LLM payments with both models. All 699 legitimate initial operational reviews are simulated traces without current verified goals. Exact task approval is a separate workflow gain. Zero genuine human sessions; the user chose synthetic proxies."
+}

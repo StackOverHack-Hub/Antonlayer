@@ -1,0 +1,173 @@
+/* Current research controls use the redesign's theme and shared visual tokens. */
+.lab-preserved {
+  --green: var(--accent);
+  --paper: var(--bg-surface-subtle);
+  --white: var(--text-on-accent);
+  --ink: var(--text-primary);
+  --line: var(--border-subtle);
+  --subtle: var(--text-muted);
+  --muted: var(--text-secondary);
+  --mono: var(--font-mono);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+.lab-preserved .lab-panel-preserved {
+  padding: 26px;
+  min-width: 0;
+}
+.lab-preserved .lab-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.lab-preserved .lab-section-title h2 {
+  margin-top: 6px;
+  font-size: var(--text-lg);
+}
+.lab-preserved h3,
+.lab-preserved h4 {
+  margin: 18px 0 12px;
+}
+.lab-preserved p {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin: 10px 0;
+}
+.lab-preserved .lab-row-actions,
+.lab-preserved .lab-slice-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.lab-preserved .lab-slice-row {
+  margin: 18px 0;
+}
+.lab-preserved .lab-kind-selector {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-canvas);
+  margin: 24px 0;
+}
+.lab-preserved .lab-kind-selector button {
+  padding: 16px;
+  text-align: left;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  transition:
+    background 150ms,
+    border-color 150ms;
+  color: var(--text-secondary);
+}
+.lab-preserved .lab-kind-selector button.selected {
+  border-color: var(--accent-border);
+  background: var(--accent-subtle);
+  color: var(--text-primary);
+}
+.lab-preserved .lab-kind-selector strong,
+.lab-preserved .lab-kind-selector small {
+  display: block;
+}
+.lab-preserved .lab-kind-selector small {
+  margin-top: 6px;
+  font-size: var(--text-xs);
+}
+.lab-preserved .lab-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 18px 0;
+}
+.lab-preserved .wb-table td small {
+  display: block;
+  margin-top: 5px;
+  color: var(--text-muted);
+}
+.lab-preserved .lab-form-end {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: start;
+  gap: 12px;
+}
+.lab-preserved .lab-reliability {
+  width: 100%;
+  min-height: 160px;
+}
+.lab-preserved .lab-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.lab-preserved pre {
+  overflow: auto;
+  max-width: 100%;
+  padding: 16px;
+  background: var(--bg-surface-subtle);
+  border-radius: var(--radius-md);
+  font-size: var(--text-xs);
+}
+.lab-preserved details > summary {
+  cursor: pointer;
+  color: var(--text-primary);
+  padding: 12px 0;
+}
+@media (max-width: 800px) {
+  .lab-preserved .lab-metrics,
+  .lab-preserved .lab-detail-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .lab-preserved .lab-kind-selector {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 520px) {
+  .lab-preserved .lab-metrics,
+  .lab-preserved .lab-detail-grid {
+    grid-template-columns: 1fr;
+  }
+  .lab-preserved .lab-panel-preserved {
+    padding: 16px;
+  }
+}
+
+.lab-preserved .lab-kind-selector strong {
+  font-size: 12px;
+  font-weight: 500;
+}
+.lab-preserved .lab-kind-selector small {
+  font-size: 11px;
+  line-height: 1.5;
+}
+.lab-preserved .lab-kind-selector button:hover:not(.selected) {
+  background: var(--bg-surface-subtle);
+}
+.lab-preserved .lab-form-end {
+  margin-top: 8px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-subtle);
+}
+.lab-preserved .lab-section-title h2 {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+.lab-preserved .wb-table-wrap {
+  margin-top: 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+}
+.lab-preserved details > summary {
+  font-size: 12px;
+}

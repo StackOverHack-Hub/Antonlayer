@@ -1,0 +1,22 @@
+{
+  "dataset_hash": "f0d6afca120de27c03cc1de77bd889f515d8a6698e77c5fe78d0613e243d49d5",
+  "counts": {
+    "test": 1128,
+    "train": 26901,
+    "validation_calibration": 743,
+    "validation_selection": 724
+  },
+  "observed_human_sessions": 0,
+  "verified_llm_task_audits": 784,
+  "cohorts": {
+    "('development', 'qwen3:4b-instruct', 'json')": 48,
+    "('development', 'qwen3:4b-instruct', 'langgraph')": 48,
+    "('development', 'llama3.2:3b', 'json')": 48,
+    "('development', 'llama3.2:3b', 'langgraph')": 48,
+    "('test', 'qwen3:4b-instruct', 'json')": 36,
+    "('test', 'qwen3:4b-instruct', 'langgraph')": 36,
+    "('test', 'llama3.2:3b', 'json')": 36,
+    "('test', 'llama3.2:3b', 'langgraph')": 36
+  },
+  "all_model_digests_and_collector_sources_match": true
+}

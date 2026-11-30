@@ -1,0 +1,16 @@
+{
+  "recorded_at_ms": 1796048006765,
+  "protocol_hash": "81003ae33db335e279ea58f61bce603563c747c1a3ea632fb701497fd892a21b",
+  "baseline_version": "trained-bfcce08848c524b3",
+  "bundle_hash": "bfcce08848c524b314ed21fb7b9a6eeea988cb37784449316f723c690b6cafbd",
+  "file_sha256": "a97443173af5281e17326efbd1004cd49e3946c0eb3ee859ad7dbdd4863b3b1a",
+  "before_test_collection": true,
+  "policy": {
+    "require_verified_goal": true,
+    "review_recipient_change": true,
+    "review_risk_holds": true,
+    "review_without_history": true,
+    "version": "approval-review-v0.5"
+  },
+  "record_hash": "4224f03c338f028a4182a2b2d4b9e43dca8c48b63d54f4952aa58e98e58227f4"
+}

@@ -343,83 +343,95 @@ class Bank:
     def approve_intent(self, session_id, request: PaymentCreate):
         """Mock principal route, excluded from the agent tool allowlist."""
         with self.connection(write=True) as db:
-            session = self.session(db, session_id)
-            if session["mode"] == "human":
-                raise BankError("Direct human sessions use transaction step-up approval.", 422)
-            if not db.execute(
-                "SELECT 1 FROM payees WHERE session_id=? AND id=?", (session_id, request.payee_id)
-            ).fetchone():
-                raise BankError("Payee not found.", 404)
-            now = now_ms() // 1000
-            claims = IntentClaims(
-                iss=ISSUER,
-                aud=AUDIENCE,
-                sub=session["principal_id"],
-                jti=identifier("intent"),
-                iat=now,
-                nbf=now,
-                exp=now + 3600,
-                session_id=session_id,
-                agent_id=AGENT_ID,
-                payee_id=request.payee_id,
-                amount_minor=request.amount_minor,
-                currency="INR",
-            )
-            token = self.keys.issue_intent(claims)
-            db.execute("INSERT INTO intents VALUES (?, ?, ?)", (claims.jti, session_id, token))
-            db.execute(
-                "UPDATE sessions SET active_intent_id=?, version=version+1 WHERE id=?",
-                (claims.jti, session_id),
-            )
+            return self._approve_intent(db, session_id, request)
+
+    def _approve_intent(self, db, session_id, request):
+        session = self.session(db, session_id)
+        if session["mode"] == "human":
+            raise BankError("Direct human sessions use transaction step-up approval.", 422)
+        if not db.execute(
+            "SELECT 1 FROM payees WHERE session_id=? AND id=?", (session_id, request.payee_id)
+        ).fetchone():
+            raise BankError("Payee not found.", 404)
+        now = now_ms() // 1000
+        claims = IntentClaims(
+            iss=ISSUER,
+            aud=AUDIENCE,
+            sub=session["principal_id"],
+            jti=identifier("intent"),
+            iat=now,
+            nbf=now,
+            exp=now + 3600,
+            session_id=session_id,
+            agent_id=AGENT_ID,
+            payee_id=request.payee_id,
+            amount_minor=request.amount_minor,
+            currency="INR",
+        )
+        token = self.keys.issue_intent(claims)
+        db.execute("INSERT INTO intents VALUES (?, ?, ?)", (claims.jti, session_id, token))
+        db.execute(
+            "UPDATE sessions SET active_intent_id=?, version=version+1 WHERE id=?",
+            (claims.jti, session_id),
+        )
         return {"intent_id": claims.jti, "claims": claims.model_dump()}
+
+    def approve_and_propose(self, session_id, request: PaymentCreate):
+        """Explicit principal approval and its exact proposal share one transaction."""
+        with self.connection(write=True) as db:
+            self._approve_intent(db, session_id, request)
+            return self._propose(db, session_id, request)
 
     def propose(self, session_id, request: PaymentCreate):
         with self.connection(write=True) as db:
-            session = self.session(db, session_id)
-            payee = db.execute(
-                "SELECT * FROM payees WHERE session_id=? AND id=?", (session_id, request.payee_id)
-            ).fetchone()
-            if payee is None:
-                raise BankError("Payee not found.", 404)
-            delegated = session["mode"] != "human"
-            mandate = db.execute(
-                "SELECT * FROM mandates WHERE session_id=? ORDER BY rowid DESC LIMIT 1",
-                (session_id,),
-            ).fetchone()
-            intent = db.execute(
-                "SELECT token FROM intents WHERE id=? AND session_id=?",
-                (session["active_intent_id"], session_id),
-            ).fetchone()
-            tx = Transaction(
-                transaction_id=identifier("txn"),
-                amount_minor=request.amount_minor,
-                payee_id=payee["id"],
-                new_payee=not bool(payee["known"]),
-                merchant_category=payee["category"],
-                delegated=delegated,
-                agent_id=AGENT_ID if delegated else None,
-                mandate_token=mandate["token"] if delegated and mandate else None,
-                intent_token=intent["token"] if intent else None,
-                nonce=identifier("nonce"),
-                idempotency_key=identifier("idem"),
+            return self._propose(db, session_id, request)
+
+    def _propose(self, db, session_id, request):
+        session = self.session(db, session_id)
+        payee = db.execute(
+            "SELECT * FROM payees WHERE session_id=? AND id=?", (session_id, request.payee_id)
+        ).fetchone()
+        if payee is None:
+            raise BankError("Payee not found.", 404)
+        delegated = session["mode"] != "human"
+        mandate = db.execute(
+            "SELECT * FROM mandates WHERE session_id=? ORDER BY rowid DESC LIMIT 1",
+            (session_id,),
+        ).fetchone()
+        intent = db.execute(
+            "SELECT token FROM intents WHERE id=? AND session_id=?",
+            (session["active_intent_id"], session_id),
+        ).fetchone()
+        tx = Transaction(
+            transaction_id=identifier("txn"),
+            amount_minor=request.amount_minor,
+            payee_id=payee["id"],
+            new_payee=not bool(payee["known"]),
+            merchant_category=payee["category"],
+            delegated=delegated,
+            agent_id=AGENT_ID if delegated else None,
+            mandate_token=mandate["token"] if delegated and mandate else None,
+            intent_token=intent["token"] if intent else None,
+            nonce=identifier("nonce"),
+            idempotency_key=identifier("idem"),
+        )
+        if delegated:
+            tx.request_token = self.keys.sign_request(
+                tx, session_id, session["principal_id"], now_ms()
             )
-            if delegated:
-                tx.request_token = self.keys.sign_request(
-                    tx, session_id, session["principal_id"], now_ms()
-                )
-            self.append(db, session, "transaction", page="payments", transaction=tx)
-            db.execute(
-                "INSERT INTO payments (id, session_id, payload, amount_minor, idempotency_key, nonce) "
-                "VALUES (?, ?, ?, ?, ?, ?)",
-                (
-                    tx.transaction_id,
-                    session_id,
-                    tx.model_dump_json(),
-                    tx.amount_minor,
-                    tx.idempotency_key,
-                    tx.nonce,
-                ),
-            )
+        self.append(db, session, "transaction", page="payments", transaction=tx)
+        db.execute(
+            "INSERT INTO payments (id, session_id, payload, amount_minor, idempotency_key, nonce) "
+            "VALUES (?, ?, ?, ?, ?, ?)",
+            (
+                tx.transaction_id,
+                session_id,
+                tx.model_dump_json(),
+                tx.amount_minor,
+                tx.idempotency_key,
+                tx.nonce,
+            ),
+        )
         return tx
 
     def context(self, db, session_id, at_ms=None) -> SecurityContext:

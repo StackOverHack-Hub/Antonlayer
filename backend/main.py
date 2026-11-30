@@ -10,6 +10,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from backend.bank import Bank, BankError
+from backend.hosting import HostedAccessMiddleware, HostedConfig
 from backend.lab import ResearchLab, make_router
 from backend.models import (
     ConfirmExecuteRequest,
@@ -98,6 +99,9 @@ def create_app(
     app.state.lab = lab
     app.include_router(make_router(lab))
     app.add_middleware(BodyLimitMiddleware)
+    hosted_config = os.environ.get("ANTONLAYER_HOSTED_CONFIG")
+    if hosted_config:
+        app.add_middleware(HostedAccessMiddleware, config=HostedConfig.load(Path(hosted_config)))
 
     @app.exception_handler(BankError)
     async def bank_error(_request: Request, error: BankError):
@@ -171,6 +175,16 @@ def create_app(
     def approve_task_intent(session_id: str, payload: PaymentCreate):
         """Simulate exact principal task approval. No production authentication service."""
         return bank.approve_intent(session_id, payload)
+
+    @app.post(
+        "/v1/sessions/{session_id}/approved-task-payments",
+        response_model=Transaction,
+        status_code=201,
+        tags=["Demo approvals"],
+    )
+    def approve_and_propose_task(session_id: str, payload: PaymentCreate):
+        """Explicit mock principal action. Never exposed as a collector tool."""
+        return bank.approve_and_propose(session_id, payload)
 
     @app.post("/v1/sessions/{session_id}/mandates", status_code=201, tags=["Demo approvals"])
     def approve_mandate(session_id: str, payload: MandateCreate):

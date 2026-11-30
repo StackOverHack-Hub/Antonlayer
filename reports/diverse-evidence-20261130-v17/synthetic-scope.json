@@ -1,0 +1,10 @@
+{
+  "protocol_hash": "81003ae33db335e279ea58f61bce603563c747c1a3ea632fb701497fd892a21b",
+  "recorded_at_ms": 1796047287166,
+  "reason": "User requested synthetic data instead of volunteer collection.",
+  "evaluation_scope": "Use the already registered 960 simulated test traces, including human proxies. Zero synthetic records count as consented humans. No participant collection is required for this run.",
+  "changed_models_or_cohorts": false,
+  "changed_splits_or_selection": false,
+  "human_collection_skipped": true,
+  "amendment_hash": "82a35fb50e1fa161673247f0b1d0b50a1de5a8c0c223e1d3d91bc70a0fdb7999"
+}

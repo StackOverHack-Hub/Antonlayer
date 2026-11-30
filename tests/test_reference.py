@@ -144,3 +144,12 @@ def test_augmented_freeze_preserves_roles_and_reserves_new_test(tmp_path):
             [tmp_path / "development"],
             tmp_path / "bad",
         )
+    with pytest.raises(ValueError, match="Held-out configuration appears in development"):
+        freeze_reference(
+            tmp_path / "reference",
+            [tmp_path / "development"],
+            [tmp_path / "test"],
+            tmp_path / "leaked-configuration",
+            heldout_config="familiar",
+        )
+    assert not (tmp_path / "leaked-configuration").exists()

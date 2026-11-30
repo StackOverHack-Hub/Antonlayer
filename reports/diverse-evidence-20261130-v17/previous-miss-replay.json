@@ -1,0 +1,8 @@
+{
+  "previously_opened_misses": 22,
+  "recovered": 0,
+  "still_missed": 22,
+  "previous_detections": 26,
+  "lost_previous_detections": 0,
+  "scope": "Post-selection exploratory replay of previously inspected cases. Not a fresh test estimate; not used for fitting, selection, or promotion."
+}

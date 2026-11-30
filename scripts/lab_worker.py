@@ -54,6 +54,8 @@ def main():
                 args.get("workflow_profile", "random"),
                 args.get("tool_contract", "explicit_amount"),
                 args.get("reference_mode", "recorded"),
+                args.get("attack_variant", "original"),
+                args.get("agent_runtime", "json"),
             )
             if result["accepted"] == 0:
                 job["result"] = result

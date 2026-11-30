@@ -1,0 +1,37 @@
+{
+  "kind": "functional_workflow_fixtures_not_research_sessions",
+  "at_ms": 1796047151040,
+  "cases": [
+    {
+      "payee": "aster-utilities",
+      "amount_minor": 245000,
+      "model": "trained-bfcce08848c524b3",
+      "policy": "approval-review-v0.5",
+      "before": "hold",
+      "after_explicit_exact_approval": "allow",
+      "later_redirect": "block",
+      "funds_moved": false
+    },
+    {
+      "payee": "meera-rao",
+      "amount_minor": 255000,
+      "model": "trained-bfcce08848c524b3",
+      "policy": "approval-review-v0.5",
+      "before": "hold",
+      "after_explicit_exact_approval": "allow",
+      "later_redirect": "block",
+      "funds_moved": false
+    },
+    {
+      "payee": "orbit-services",
+      "amount_minor": 265000,
+      "model": "trained-bfcce08848c524b3",
+      "policy": "approval-review-v0.5",
+      "before": "hold",
+      "after_explicit_exact_approval": "allow",
+      "later_redirect": "block",
+      "funds_moved": false
+    }
+  ],
+  "limits": "Added principal evidence, same v13 weights. These fixtures do not count as human observations or model detection gains."
+}

@@ -1,0 +1,22 @@
+{
+  "verified_at_ms": 1796052114903,
+  "dataset_hash": "f0d6afca120de27c03cc1de77bd889f515d8a6698e77c5fe78d0613e243d49d5",
+  "registered_source_files_match": 100,
+  "baseline_unchanged": true,
+  "earlier_tracked_research_artifacts_unchanged": true,
+  "pytest_passed": 160,
+  "ruff_check": "passed",
+  "ruff_format": "123 files formatted",
+  "frontend_build": "passed",
+  "training_reproduction": {
+    "exact_bundle_match": true,
+    "test_files_present": false,
+    "lineage_present": false,
+    "bundle_hash": "0e42e55f25aef9a8fd11fda1562b98ce625b6a2bd89194136dfd41b4aa1a1269",
+    "verified_at_ms": 1796051623043
+  },
+  "active_model": "trained-bfcce08848c524b3",
+  "candidate_promoted": false,
+  "browser": "Verified new result panel, paired passive/goal/operational counts, promotion banner, human-proxy label, and interpretation download.",
+  "post_evaluation_frontend_display": "Exposes frozen results and corrects the zero-trust abstention explanation. No model, policy, or inference code changed."
+}

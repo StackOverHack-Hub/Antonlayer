@@ -151,28 +151,34 @@ export type RunDetail = {
     behaviour_risk_frozen?: boolean;
     baseline_version: string;
     model_version: string;
-    paired_model_intervals?: Record<string, {
-      intervals_95: Record<string, [number, number]>;
-    }>;
-    comparison: Record<string, {
-      baseline_behaviour: Slice;
-      new_behaviour: Slice;
-      component_behaviour?: Slice;
-      reference_erased?: Slice;
-      reference_poisoned?: Slice;
-      reference_rule?: Slice;
-      poisoned_full?: Slice;
-      new_full: Slice;
-      same_data_legacy_features: Slice;
-      previous_iteration_behaviour?: Slice;
-      new_review?: Slice;
-      new_argmax?: Slice;
-      shadow_risk_candidate?: Slice;
-      baseline_review?: Slice;
-      baseline_full?: Slice;
-      new_old_policy_review?: Slice;
-      timing_equalized?: Slice;
-    }>;
+    paired_model_intervals?: Record<
+      string,
+      {
+        intervals_95: Record<string, [number, number]>;
+      }
+    >;
+    comparison: Record<
+      string,
+      {
+        baseline_behaviour: Slice;
+        new_behaviour: Slice;
+        component_behaviour?: Slice;
+        reference_erased?: Slice;
+        reference_poisoned?: Slice;
+        reference_rule?: Slice;
+        poisoned_full?: Slice;
+        new_full: Slice;
+        same_data_legacy_features: Slice;
+        previous_iteration_behaviour?: Slice;
+        new_review?: Slice;
+        new_argmax?: Slice;
+        shadow_risk_candidate?: Slice;
+        baseline_review?: Slice;
+        baseline_full?: Slice;
+        new_old_policy_review?: Slice;
+        timing_equalized?: Slice;
+      }
+    >;
     paired_tool_test?: {
       matched_scenarios: number;
       numeric_accepted: number;
@@ -182,39 +188,45 @@ export type RunDetail = {
   study?: {
     baseline_version: string;
     model_version: string;
-    comparison: Record<string, {
-      old_weights_old_policy: Slice;
-      new_weights_new_policy: Slice;
-    }>;
+    comparison: Record<
+      string,
+      {
+        old_weights_old_policy: Slice;
+        new_weights_new_policy: Slice;
+      }
+    >;
   };
 };
-export async function labApi<T>(path: string, body?: unknown): Promise<T> {
-  const response = await fetch(`/v1/lab${path}`, {
-    method: body === undefined ? "GET" : "POST",
-    headers: body === undefined ? {} : { "Content-Type": "application/json" },
-    body: body === undefined ? undefined : JSON.stringify(body),
-  });
-  const result = await response.json();
-  if (!response.ok)
-    throw new Error(
-      typeof result.detail === "string"
-        ? result.detail
-        : Array.isArray(result.detail)
-          ? result.detail.map((e: { msg: string }) => e.msg).join("; ")
-          : "The research operation failed.",
-    );
-  return result;
-}
-export const label = (s: string) => s.replaceAll("_", " ");
-export const decimal = (n: number | null | undefined, places = 3) =>
-  n === undefined || n === null ? "—" : n.toFixed(places);
-export const percent = (n: number | null | undefined) =>
-  n === undefined || n === null ? "—" : `${(n * 100).toFixed(1)}%`;
-export const rupees = (n: number) =>
-  new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
-    maximumFractionDigits: 2,
-  }).format(n);
-export const stamp = () => Date.now().toString(36);
-export const activeJob = (j: Job) => ["queued", "running"].includes(j.status);
+
+export type ReliabilityBin = {
+  lower: number;
+  upper: number;
+  count: number;
+  mean_prediction: number | null;
+  observed_rate: number | null;
+};
+
+export type LatencyEntry = {
+  p50_ms: number;
+  p95_ms: number;
+  calls: number;
+};
+
+export type CollectionDetail = {
+  name: string;
+  total: number;
+  samples: {
+    sample_id: string;
+    metadata: Record<string, unknown>;
+    labels: Record<string, unknown>;
+    error?: string;
+  }[];
+  quarantine: { index: number; error: string; session_id?: string }[];
+  next_offset: number;
+};
+
+export type LocalModelsResponse = {
+  available: boolean;
+  models: { name: string; size_bytes: number }[];
+  error?: string;
+};

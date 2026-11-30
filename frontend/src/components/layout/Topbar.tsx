@@ -1,0 +1,77 @@
+import { docsOrigin } from "../../api/client";
+import { useHealth } from "../../state/health";
+import { useRouter } from "../../state/router";
+import { useShell } from "../../state/shell";
+import { Icon } from "../shared/Icon";
+import { StatusBadge } from "../shared/StatusBadge";
+import { ThemeToggle } from "./ThemeToggle";
+
+const labTitles = {
+  collect: "Collect sessions",
+  data: "Datasets & splits",
+  runs: "Experiments & results",
+  jobs: "Job monitor",
+};
+
+export function Topbar() {
+  const { route, collectionRequested } = useRouter();
+  const { health, modelLabel } = useHealth();
+  const { openPalette, topbarAction } = useShell();
+
+  const isMac =
+    typeof navigator !== "undefined" &&
+    /mac/i.test(navigator.platform || navigator.userAgent);
+
+  const section =
+    route.page === "overview"
+      ? { area: "Platform", title: "Overview" }
+      : route.page === "workbench"
+        ? {
+            area: collectionRequested ? "Collection" : "Operations",
+            title: "Payment workbench",
+          }
+        : {
+            area: "Research lab",
+            title: labTitles[route.tab],
+          };
+
+  return (
+    <header className="al-topbar">
+      <div className="al-breadcrumb">
+        <span>{section.area}</span>
+        <span className="al-breadcrumb-sep">/</span>
+        <strong>{section.title}</strong>
+      </div>
+
+      <div className="al-topbar-actions">
+        {topbarAction}
+        <span className="al-topbar-model">
+          <StatusBadge tone="neutral">
+            {health ? modelLabel(health.data_scope) : "Connecting…"}
+          </StatusBadge>
+        </span>
+        <button
+          type="button"
+          className="al-cmd-trigger"
+          onClick={openPalette}
+          aria-label="Open command palette"
+          title={`Command palette (${isMac ? "⌘K" : "Ctrl+K"})`}
+        >
+          <Icon name="search" size={13} />
+          <span className="al-cmd-label">Commands</span>
+          <kbd className="al-kbd">{isMac ? "⌘K" : "Ctrl+K"}</kbd>
+        </button>
+        <ThemeToggle />
+        <a
+          className="al-docs-link"
+          href={`${docsOrigin()}/docs`}
+          target="_blank"
+          rel="noreferrer"
+        >
+          <span>API reference</span>
+          <Icon name="external" size={13} />
+        </a>
+      </div>
+    </header>
+  );
+}

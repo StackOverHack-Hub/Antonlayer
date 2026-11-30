@@ -1,0 +1,92 @@
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Deep obsidian-charcoal + layered emerald slate */
+  --bg-canvas: #101413;
+  --bg-surface: #181d1b;
+  --bg-surface-subtle: #1d2420;
+  --bg-surface-hover: #252e28;
+  --bg-elevated: #202722;
+  --bg-topbar: rgba(16, 20, 19, 0.92);
+
+  --border-subtle: #2c3430;
+  --border-strong: #414e45;
+  --border-focus: #aacba2;
+
+  --text-primary: #edf0eb;
+  --text-secondary: #b0b9b1;
+  --text-muted: #929e94;
+  --text-on-accent: #17251a;
+
+  --accent: #b3ceaa;
+  --accent-hover: #c5dcbc;
+  --accent-subtle: rgba(179, 206, 170, 0.08);
+  --accent-border: rgba(179, 206, 170, 0.26);
+
+  --status-allow: #98c5a4;
+  --status-allow-bg: rgba(152, 197, 164, 0.09);
+  --status-allow-border: rgba(152, 197, 164, 0.23);
+
+  --status-warn: #eab354;
+  --status-warn-bg: rgba(234, 179, 84, 0.12);
+  --status-warn-border: rgba(234, 179, 84, 0.3);
+
+  --status-block: #f2746b;
+  --status-block-bg: rgba(242, 116, 107, 0.12);
+  --status-block-border: rgba(242, 116, 107, 0.3);
+
+  --shadow-xs:
+    0 1px 2px rgba(5, 12, 8, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.02);
+  --shadow-sm: 0 8px 24px rgba(5, 12, 8, 0.18);
+  --shadow-lg:
+    0 28px 60px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  --backdrop: rgba(3, 7, 5, 0.72);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Warm architectural ivory + crisp white surfaces + soft stone wells */
+  --bg-canvas: #f5f6f2;
+  --bg-surface: #ffffff;
+  --bg-surface-subtle: #f0f2ec;
+  --bg-surface-hover: #e8ede4;
+  --bg-elevated: #ffffff;
+  --bg-topbar: rgba(245, 246, 242, 0.92);
+
+  --border-subtle: #dfe4da;
+  --border-strong: #bec9b9;
+  --border-focus: #175842;
+
+  --text-primary: #131f1b;
+  --text-secondary: #43534c;
+  --text-muted: #61716a;
+  --text-on-accent: #ffffff;
+
+  /* Restrained emerald primary */
+  --accent: #365b3e;
+  --accent-hover: #28482f;
+  --accent-subtle: #edf3e9;
+  --accent-border: #c4d5bb;
+
+  /* Semantic risk & decision palette (emerald / warm amber / coral) */
+  --status-allow: #156245;
+  --status-allow-bg: #e8f3ed;
+  --status-allow-border: #b4d8c4;
+
+  --status-warn: #9c5b10;
+  --status-warn-bg: #fbf2e1;
+  --status-warn-border: #e4ca96;
+
+  --status-block: #b6362e;
+  --status-block-bg: #fcedea;
+  --status-block-border: #e8b8b3;
+
+  --shadow-xs: 0 1px 2px rgba(13, 28, 22, 0.04);
+  --shadow-sm:
+    0 2px 6px rgba(13, 28, 22, 0.05), 0 1px 2px rgba(13, 28, 22, 0.03);
+  --shadow-lg:
+    0 24px 52px rgba(10, 22, 18, 0.16), 0 4px 14px rgba(10, 22, 18, 0.07);
+  --backdrop: rgba(10, 20, 16, 0.44);
+}

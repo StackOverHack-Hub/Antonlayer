@@ -1,0 +1,15 @@
+{
+  "run": "diverse-evidence-20261130-v17",
+  "dataset_hash": "f0d6afca120de27c03cc1de77bd889f515d8a6698e77c5fe78d0613e243d49d5",
+  "model_version": "trained-0e42e55f25aef9a8",
+  "baseline_version": "trained-bfcce08848c524b3",
+  "promotion": {
+    "decision": "retain_active_model",
+    "active": "trained-bfcce08848c524b3",
+    "reason": [
+      "Passive detections and false flags are unchanged on the same fresh test.",
+      "Benign hard-mode detection and initial reviews are unchanged."
+    ]
+  },
+  "scope": "Post-evaluation UI view derived from frozen comparison.json. No weights, predictions, thresholds, or policy were changed."
+}

@@ -21,6 +21,7 @@ def freeze_reference(
     *,
     seed=42,
     feature_version=REFERENCE_VERSION,
+    heldout_config=None,
 ):
     reference, output = Path(reference), Path(output)
     previous = verify_release(reference)
@@ -103,6 +104,12 @@ def freeze_reference(
     retained = [r for r in old if previous["memberships"][r["sample_id"]]["partition"] != "test"]
     memberships.update({r["sample_id"]: previous["memberships"][r["sample_id"]] for r in retained})
     rows = retained + fresh
+    if heldout_config and any(
+        r["metadata"]["evaluation_config"] == heldout_config
+        and memberships[r["sample_id"]]["partition"] != "test"
+        for r in rows
+    ):
+        raise ValueError("Held-out configuration appears in development")
     new_lineage = []
     backfilled = 0
     backfilled_sessions = 0
@@ -144,7 +151,7 @@ def freeze_reference(
         feature_version=feature_version,
         split_strategy="reference_augmented_fresh_test",
         seed=seed,
-        heldout_config=None,
+        heldout_config=heldout_config,
         memberships=memberships,
         files={},
         reference_release_hash=previous["dataset_hash"],

@@ -104,6 +104,8 @@ def validate_sample(events, metadata, labels, authority, keys, audit=None):
     if meta.provenance == "observed_llm" and meta.framework in {
         "ollama-json-tools-v2",
         "ollama-invoice-tools-v3",
+        "ollama-native-tools-v1",
+        "langgraph-json-tools-v1",
     }:
         validate_llm_audit(audit, log.root[-1].transaction)
         from backend.models import Transaction
@@ -122,7 +124,9 @@ def validate_llm_audit(audit, transaction):
     for request, response, tool in zip(requests, responses, tools, strict=True):
         if digest(request) != tool["request_hash"] or digest(response) != tool["response_hash"]:
             raise ValueError("LLM audit request or response hash changed")
-        action = json.loads(response["message"]["content"])
+        from generators.collect import llm_action
+
+        action = llm_action(response, audit.get("agent_runtime", "json"))
         if action != {"tool": tool["name"], "arguments": tool["arguments"]}:
             raise ValueError("Executed tool does not match the model response")
     args = tools[-1]["arguments"]
