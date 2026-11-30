@@ -93,7 +93,24 @@ border:0;border-radius:8px;background:#b3ceaa;color:#17251a;font:500 14px system
 <label>Username<input name="username" autocomplete="username" required maxlength="100"></label>
 <label>Password<input name="password" type="password" autocomplete="current-password" required
 maxlength="256"></label>ERROR_PLACEHOLDER<button type="submit">Sign in</button></form>
-<p class="note">Mock bank · All funds are fictional.</p></main></body></html>"""
+<p class="note">Mock bank · All funds are fictional.</p></main>
+<script>
+const form=document.querySelector('form');
+form.addEventListener('submit',async(event)=>{
+ event.preventDefault(); const button=form.querySelector('button'); button.disabled=true;
+ let error=form.querySelector('[role=alert]');
+ if(!error){error=document.createElement('p');error.className='error';error.setAttribute('role','alert');button.before(error);}
+ try{
+  const body=new URLSearchParams(new FormData(form)).toString();
+  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(body));
+  const hash=Array.from(new Uint8Array(bytes),value=>value.toString(16).padStart(2,'0')).join('');
+  const response=await fetch('/login',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded','X-Amz-Content-Sha256':hash},body});
+  if(response.ok){location.assign('/#/overview');return;}
+  error.textContent=response.status===429?'Too many attempts. Wait five minutes.':'Check your sign-in details.';
+ }catch{error.textContent='Unable to reach the workspace. Try again.';}
+ button.disabled=false;
+});
+</script></body></html>"""
 
 
 class HostedAccessMiddleware:
@@ -140,7 +157,7 @@ class HostedAccessMiddleware:
             response = await self.login(scope, receive, headers)
             return await response(scope, receive, protected_send)
         if path == "/logout" and scope["method"] == "POST":
-            response = RedirectResponse("/login", 303)
+            response = JSONResponse({"signed_out": True})
             response.delete_cookie(COOKIE, secure=True, httponly=True, samesite="strict")
             return await response(scope, receive, protected_send)
         cookies = SimpleCookie()

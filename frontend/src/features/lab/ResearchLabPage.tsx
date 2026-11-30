@@ -54,6 +54,7 @@ export function ResearchLabPage({
 
   const [overview, setOverview] = useState<Overview>(empty);
   const [error, setError] = useState("");
+  const [loadError, setLoadError] = useState("");
   const [busy, setBusy] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [selectedJob, setSelectedJob] = useState("");
@@ -67,18 +68,26 @@ export function ResearchLabPage({
 
   useEffect(() => {
     let live = true;
-    const load = () =>
-      labClient
+    let loading = false;
+    const load = () => {
+      if (loading) return;
+      loading = true;
+      void labClient
         .getOverview()
         .then((o) => {
           if (live) {
             setOverview(o);
             setLoaded(true);
+            setLoadError("");
           }
         })
         .catch((e: Error) => {
-          if (live) setError(e.message);
+          if (live) setLoadError(e.message);
+        })
+        .finally(() => {
+          loading = false;
         });
+    };
     void load();
     const interval = window.setInterval(load, 4000);
     return () => {
@@ -191,13 +200,16 @@ export function ResearchLabPage({
         </div>
       </section>
 
-      {error && (
+      {(error || loadError) && (
         <div className="wb-error" role="alert">
-          <span>{error}</span>
+          <span>{error || loadError}</span>
           <button
             type="button"
             className="wb-error-close"
-            onClick={() => setError("")}
+            onClick={() => {
+              setError("");
+              setLoadError("");
+            }}
             aria-label="Dismiss error"
           >
             <Icon name="x" size={16} />

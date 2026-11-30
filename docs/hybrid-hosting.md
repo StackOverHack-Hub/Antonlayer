@@ -2,6 +2,8 @@
 
 The AWS interface uses the full local application. It does not use a reduced dataset or a separate demo bank. Collection, local LLM inference, model training, evaluation, model activation, session storage, and exports stay on the workstation.
 
+The deployed workspace is [Antonlayer](https://d1atd4q4cbwpmf.cloudfront.net). Its private sign-in details are in `.antonlayer/cloud/login.json` on the paired workstation. The macOS login service is installed on that machine.
+
 ```mermaid
 flowchart LR
   Browser[Hosted interface] --> CDN[AWS CloudFront]
@@ -42,6 +44,8 @@ The service keeps the machine awake while the connector runs. Its logs are in `.
 launchctl bootout gui/$(id -u)/org.antonlayer.connector
 ```
 
+Stopping the connector closes remote access. It does not stop the local application or its running research jobs.
+
 The hosted **Local compute** control shows the worker status. Keep the workstation connected and awake during use. When it is offline, the interface reports this state. It does not send the work to a cloud training service.
 
 ## Deploy on AWS
@@ -58,6 +62,14 @@ Run the generated package in the signed-in AWS CloudShell. First review the plan
 python deploy.py --expected-account ACCOUNT_ID
 python deploy.py --expected-account ACCOUNT_ID --apply
 ```
+
+For later code and site updates, rebuild and upload the new bundle. Extract it beside the existing `deployment.json` file. Run:
+
+```sh
+python update.py --expected-account ACCOUNT_ID --apply
+```
+
+This retains the infrastructure and pairing configuration. It updates the gateway and site assets. Browser requests and worker registration include the body hash required by the protected AWS function URL.
 
 The deployment uses S3, CloudFront, a small Lambda gateway, and a provisioned DynamoDB registry. It creates no always-on server. The script requires an active AWS Free account and checks the shared DynamoDB free capacity before it creates the table. It does not upgrade the account plan. Free allowances and account credits are time and usage limited; this is not a guarantee of perpetual free hosting.
 

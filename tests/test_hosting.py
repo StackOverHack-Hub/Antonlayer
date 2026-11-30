@@ -80,7 +80,7 @@ def test_hosting_rejects_bad_password_csrf_and_forged_cookie(hosted):
     hosted.cookies.clear()
     sign_in(hosted)
     assert hosted.post("/v1/sessions", json={}, headers={"Origin": ""}).status_code == 403
-    assert hosted.post("/logout").status_code == 303
+    assert hosted.post("/logout").json() == {"signed_out": True}
     assert hosted.get("/v1/health").status_code == 401
 
 

@@ -627,3 +627,17 @@
     display: none;
   }
 }
+@media (max-width: 900px) {
+  .al-cmd-trigger .al-cmd-label,
+  .al-cmd-trigger .al-kbd,
+  .al-docs-link span {
+    display: none;
+  }
+  .al-cmd-trigger {
+    width: 32px;
+    padding: 0;
+  }
+  .al-docs-link {
+    padding-inline: 7px;
+  }
+}

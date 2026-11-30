@@ -135,6 +135,8 @@ def test_bridge_authentication_pairing_and_local_bank_execution(bridge):
     health = cloud.get("/v1/health")
     assert health.json()["execution"]["execution_location"] == "local"
     assert health.json()["model_version"] == "rules-v0.1"
+    assert "X-Amz-Content-Sha256" in cloud.get("/docs").text
+    assert cloud.get("/openapi.json").status_code == 200
     task = cloud.post(
         "/v1/lab/tasks",
         json={
@@ -207,3 +209,19 @@ def test_full_size_exports_stream_and_tasks_keep_hosted_links(bridge, monkeypatc
     assert len(result.content) == 7_700_000
     assert result.headers["content-disposition"] == 'attachment; filename="full.zip"'
     assert result.headers["access-control-allow-origin"] == ORIGIN
+
+
+def test_worker_registration_hash_matches_actual_wire_body(monkeypatch):
+    from scripts.local_connector import register
+
+    monkeypatch.setattr("scripts.local_connector.app_ready", lambda _: True)
+    captured = {}
+
+    def send(request, timeout):
+        captured["request"] = request
+        return io.BytesIO(b'{"registered":true}')
+
+    monkeypatch.setattr("scripts.local_connector.urlopen", send)
+    assert register({"cloud_origin": ORIGIN, "worker_key": KEY}, TUNNEL)["registered"]
+    request = captured["request"]
+    assert request.get_header("X-amz-content-sha256") == hashlib.sha256(request.data).hexdigest()

@@ -32,10 +32,23 @@ export async function requestJson<T>(
   body?: unknown,
   fallbackError = "The request failed. Try again.",
 ): Promise<T> {
+  const encoded = body === undefined ? undefined : JSON.stringify(body);
+  const headers: Record<string, string> = {};
+  if (encoded !== undefined) {
+    headers["Content-Type"] = "application/json";
+    const hash = await crypto.subtle.digest(
+      "SHA-256",
+      new TextEncoder().encode(encoded),
+    );
+    headers["X-Amz-Content-Sha256"] = Array.from(
+      new Uint8Array(hash),
+      (value) => value.toString(16).padStart(2, "0"),
+    ).join("");
+  }
   const response = await fetch(url, {
     method: body === undefined ? "GET" : "POST",
-    headers: body === undefined ? {} : { "Content-Type": "application/json" },
-    body: body === undefined ? undefined : JSON.stringify(body),
+    headers,
+    body: encoded,
   });
 
   const text = await response.text();

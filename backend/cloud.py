@@ -71,6 +71,7 @@ def create_cloud_app(registry, config, worker_key):
 
     @app.api_route("/v1/{path:path}", methods=["GET", "POST", "HEAD"])
     @app.api_route("/docs", methods=["GET"])
+    @app.api_route("/docs/{path:path}", methods=["GET"])
     @app.api_route("/redoc", methods=["GET"])
     @app.api_route("/openapi.json", methods=["GET"])
     async def application_proxy(request: Request):
@@ -125,6 +126,18 @@ def create_cloud_app(registry, config, worker_key):
                 health = json.loads(payload)
                 health["execution"] = connection
                 payload = json.dumps(health).encode()
+            if path == "/docs" and result["status"] == 200:
+                interceptor = b"""requestInterceptor: async (req) => {
+                  if (!['GET','HEAD'].includes((req.method || 'GET').toUpperCase())) {
+                    const body = req.body == null ? '' : typeof req.body === 'string' ? req.body : JSON.stringify(req.body);
+                    req.body = body;
+                    const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(body));
+                    req.headers['X-Amz-Content-Sha256'] = Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2,'0')).join('');
+                  } return req;
+                },"""
+                payload = payload.replace(
+                    b"const ui = SwaggerUIBundle({", b"const ui = SwaggerUIBundle({" + interceptor
+                )
             return Response(
                 payload, status_code=result["status"], media_type=result["content_type"]
             )

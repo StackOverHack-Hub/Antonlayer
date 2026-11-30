@@ -194,7 +194,13 @@ def main():
                     raise
                 time.sleep(3)
     functions.get_waiter("function_active_v2").wait(FunctionName=name)
-    functions.put_function_concurrency(FunctionName=name, ReservedConcurrentExecutions=5)
+    functions.get_waiter("function_updated_v2").wait(FunctionName=name)
+    available = functions.get_account_settings()["AccountLimit"]["UnreservedConcurrentExecutions"]
+    reserved = min(5, max(0, available - 10))
+    if reserved:
+        functions.put_function_concurrency(FunctionName=name, ReservedConcurrentExecutions=reserved)
+    else:
+        print("Using the account's existing shared Lambda concurrency limit", flush=True)
     try:
         endpoint = functions.get_function_url_config(FunctionName=name)["FunctionUrl"]
     except functions.exceptions.ResourceNotFoundException:

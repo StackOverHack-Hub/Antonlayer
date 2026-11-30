@@ -1,6 +1,7 @@
 """Keep the full local application connected to its hosted interface."""
 
 import argparse
+import hashlib
 import json
 import logging
 import os
@@ -34,18 +35,20 @@ def app_ready(config):
 
 
 def register(config, origin):
+    payload = json.dumps(
+        {
+            "origin": origin,
+            "label": config.get("label", "Local research workstation"),
+            "ready": app_ready(config),
+        }
+    ).encode()
     request = Request(
         f"{config['cloud_origin']}/bridge/register",
-        json.dumps(
-            {
-                "origin": origin,
-                "label": config.get("label", "Local research workstation"),
-                "ready": app_ready(config),
-            }
-        ).encode(),
+        payload,
         headers={
             "Content-Type": "application/json",
             "X-Antonlayer-Worker-Key": config["worker_key"],
+            "X-Amz-Content-Sha256": hashlib.sha256(payload).hexdigest(),
         },
     )
     with urlopen(request, timeout=15) as response:
@@ -165,8 +168,9 @@ def run(config):
                 env=env,
                 stdout=output,
                 stderr=subprocess.STDOUT,
+                start_new_session=True,
             )
-        children.append(local_process)
+        (log_dir / "local-api.pid").write_text(str(local_process.pid))
         LOG.info("Started the full local application")
 
     try:

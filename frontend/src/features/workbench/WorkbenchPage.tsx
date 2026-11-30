@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { workbenchApi } from "../../api/workbench";
+import { ApiError } from "../../api/client";
 import { Icon } from "../../components/shared/Icon";
 import { StatusBadge } from "../../components/shared/StatusBadge";
 import { useHealth } from "../../state/health";
@@ -23,7 +24,7 @@ import { ScenarioGrid } from "./ScenarioGrid";
 import { ScenarioWalkthrough } from "./ScenarioWalkthrough";
 
 export function WorkbenchPage() {
-  const { health } = useHealth();
+  const { health, connection } = useHealth();
   const { collectionRequested, requestedSessionId, clearRequestedSession } =
     useRouter();
   const { setActiveSession, setWorkbenchActions, setTopbarAction } = useShell();
@@ -101,8 +102,14 @@ export function WorkbenchPage() {
   }
 
   useEffect(() => {
+    if (connection !== "online") {
+      setBusy(connection === "connecting" ? "Connecting" : "");
+      return;
+    }
     let cancelled = false;
     async function connect() {
+      setBusy("Connecting");
+      setError("");
       try {
         const saved = requestedSessionId ?? getActiveSessionId();
         let state: Snapshot | null = null;
@@ -110,7 +117,12 @@ export function WorkbenchPage() {
           try {
             state = await workbenchApi.getSession(saved);
           } catch (cause) {
-            if (requestedSessionId) throw cause;
+            if (
+              requestedSessionId ||
+              !(cause instanceof ApiError) ||
+              cause.status !== 404
+            )
+              throw cause;
             pruneKnownSession(saved);
             clearActiveSessionId(saved);
           }
@@ -124,7 +136,11 @@ export function WorkbenchPage() {
             "This link does not refer to an observed human collection session.",
           );
         }
-        if (collectionRequested && !cancelled) {
+        if (
+          collectionRequested &&
+          !cancelled &&
+          snapshot?.session_id !== state.session_id
+        ) {
           await workbenchApi.recordTelemetry(state.session_id, {
             event_type: "page_view",
             page: "payments",
@@ -134,7 +150,7 @@ export function WorkbenchPage() {
         if (!cancelled) {
           accept(state);
           const latest = state.payments[0]?.transaction;
-          if (latest) {
+          if (latest && snapshot?.session_id !== state.session_id) {
             setAmount((latest.amount_minor / 100).toFixed(2));
             setPayee(latest.payee_id);
           }
@@ -155,7 +171,7 @@ export function WorkbenchPage() {
     return () => {
       cancelled = true;
     };
-  }, [requestedSessionId, collectionRequested]);
+  }, [requestedSessionId, collectionRequested, connection]);
 
   function recordInteraction(eventType: "click" | "keystroke") {
     if (!collecting || busy || !snapshot) return;

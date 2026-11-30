@@ -71,6 +71,7 @@ def main():
         for name in ("lambda.zip", "site.zip", "deploy-private.json"):
             archive.write(OUT / name, name)
         archive.write(ROOT / "deploy/serverless/deploy.py", "deploy.py")
+        archive.write(ROOT / "deploy/serverless/update.py", "update.py")
     (OUT / "aws-upload.zip").chmod(0o600)
     print(f"Upload bundle: {OUT / 'aws-upload.zip'}")
     print("The bundle contains private pairing configuration. Do not publish it.")

@@ -1,4 +1,5 @@
 import { docsOrigin } from "../../api/client";
+import { requestJson } from "../../api/client";
 import { useHealth } from "../../state/health";
 import { useRouter } from "../../state/router";
 import { useShell } from "../../state/shell";
@@ -16,7 +17,7 @@ const labTitles = {
 
 export function Topbar() {
   const { route, collectionRequested } = useRouter();
-  const { health, modelLabel } = useHealth();
+  const { health, modelLabel, compute } = useHealth();
   const { openPalette, topbarAction } = useShell();
 
   const isMac =
@@ -64,8 +65,24 @@ export function Topbar() {
           <kbd className="al-kbd">{isMac ? "⌘K" : "Ctrl+K"}</kbd>
         </button>
         <ThemeToggle />
+        {compute?.mode === "local_connector" && (
+          <button
+            type="button"
+            className="al-theme-btn"
+            aria-label="Sign out"
+            title="Sign out"
+            onClick={() => {
+              void requestJson("/logout", {}).then(() =>
+                window.location.assign("/login"),
+              );
+            }}
+          >
+            <Icon name="lock" size={14} />
+          </button>
+        )}
         <a
           className="al-docs-link"
+          aria-label="API reference"
           href={`${docsOrigin()}/docs`}
           target="_blank"
           rel="noreferrer"

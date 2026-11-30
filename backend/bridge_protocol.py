@@ -29,7 +29,7 @@ def tunnel_origin(value):
 def allowed_path(path):
     decoded = unquote(path)
     return (
-        (decoded.startswith("/v1/") or decoded in {"/docs", "/openapi.json", "/redoc"})
+        (decoded.startswith(("/v1/", "/docs/")) or decoded in {"/docs", "/openapi.json", "/redoc"})
         and "\\" not in decoded
         and ".." not in decoded.split("/")
         and "?" not in decoded

@@ -20,7 +20,7 @@ import { RecentSessionsTable } from "./RecentSessionsTable";
 import { TrustPosture } from "./TrustPosture";
 
 export function OverviewPage() {
-  const { health, modelLabel } = useHealth();
+  const { health, modelLabel, connection } = useHealth();
   const { navigate, clearRequestedSession } = useRouter();
   const { setTopbarAction } = useShell();
 
@@ -73,8 +73,9 @@ export function OverviewPage() {
   }, []);
 
   useEffect(() => {
-    void loadData();
-  }, [loadData]);
+    if (connection === "online") void loadData();
+    else if (connection === "offline") setLoading(false);
+  }, [loadData, connection]);
 
   useEffect(() => {
     setTopbarAction(
