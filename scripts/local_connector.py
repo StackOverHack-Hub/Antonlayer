@@ -13,12 +13,14 @@ import subprocess
 import sys
 import threading
 import time
+import uuid
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
 
 import uvicorn
 
+from backend.bridge_protocol import PROTOCOL, encode_request, tunnel_origin
 from backend.connector import create_connector
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -34,12 +36,34 @@ def app_ready(config):
         return False
 
 
-def register(config, origin):
+def tunnel_ready(config, origin):
+    """Check the public tunnel, not just the local server or process state."""
+    value = {
+        "protocol": PROTOCOL,
+        "issued_at": int(time.time()),
+        "nonce": uuid.uuid4().hex,
+        "method": "GET",
+        "path": "/v1/health",
+        "query": "",
+        "body": "",
+        "content_type": "application/json",
+    }
+    token, signature = encode_request(value, config["worker_key"])
+    try:
+        url = f"{tunnel_origin(origin)}/download?{urlencode({'token': token, 'signature': signature})}"
+        with urlopen(url, timeout=8) as response:
+            health = json.load(response)
+            return isinstance(health, dict) and health.get("mock_bank") is True
+    except (OSError, ValueError):
+        return False
+
+
+def register(config, origin, *, ready=None):
     payload = json.dumps(
         {
             "origin": origin,
             "label": config.get("label", "Local research workstation"),
-            "ready": app_ready(config),
+            "ready": app_ready(config) if ready is None else ready,
         }
     ).encode()
     request = Request(
@@ -85,7 +109,9 @@ def install_service(config_path):
                 "ThrottleInterval": 15,
                 "StandardOutPath": str(logs / "service.log"),
                 "StandardErrorPath": str(logs / "service.log"),
-                "EnvironmentVariables": {"PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"},
+                "EnvironmentVariables": {
+                    "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+                },
             }
         )
     )
@@ -202,16 +228,24 @@ def run(config):
                     break
             if tunnel["origin"]:
                 LOG.info("Encrypted tunnel established; registering local compute")
+                failed_probes = 0
                 while not stop.is_set() and process.poll() is None:
                     ensure_app()
+                    local_ready = app_ready(config)
+                    reachable = local_ready and tunnel_ready(config, tunnel["origin"])
+                    failed_probes = failed_probes + 1 if local_ready and not reachable else 0
                     try:
-                        register(config, tunnel["origin"])
+                        register(config, tunnel["origin"], ready=reachable)
                         LOG.info(
                             "Local compute registered (%s)",
-                            "ready" if app_ready(config) else "starting",
+                            "ready" if reachable else "unavailable",
                         )
                     except OSError as error:
                         LOG.warning("Cloud registration unavailable: %s", type(error).__name__)
+                    if failed_probes >= 3:
+                        LOG.warning("Public tunnel is unreachable; renewing its address")
+                        process.terminate()
+                        break
                     for _ in range(30):
                         if stop.wait(1) or process.poll() is not None:
                             break

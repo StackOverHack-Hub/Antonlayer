@@ -27,3 +27,24 @@ Connector tests also streamed a 7.7 MB payload without truncation. This is separ
 The workstation must remain awake and connected. The login service starts the connector and local application when needed. Tunnel availability, local workload, and network speed can affect response times. A cold inventory scan can take longer while it reads the full research archive. Polling waits for the previous inventory request to finish.
 
 AWS is on an active Free account. The deployment creates no always-on cloud server and makes no account-plan upgrade. Account credits, the Free account term, and service allowances still limit the free hosting period.
+
+## Public demo activation
+
+Verified on 1 December 2026. The hosted entry now uses **Enter demo** without username or password fields. **Exit demo** clears the browser session. Public access was enabled after the owner's explicit confirmation. The signed worker connector and payment authority checks remain in use.
+
+| Check | Observed result |
+| --- | --- |
+| Demo entry and exit | Browser and API checks passed. A fresh visitor must enter the demo. Exit restores HTTP 401 for API requests. |
+| Full application | The live interface showed collection runners, datasets, experiments, and jobs. No capability was removed. |
+| Local compute | The public route was healthy. The active model remained v13, `trained-bfcce08848c524b3`. Three local Ollama models were available. |
+| Payment scenarios | Human and legitimate-agent fixtures required step-up. The malicious-agent fixture was blocked. These are integration checks, not actor-accuracy results. |
+| Research job | Hosted job `job-a0ed5a8470a84922ae50596f999d029f` completed on local PID 60980. Its name is `public-demo-connectivity-1796109200`. |
+| Full archive | 232 collections, 19 frozen releases, 19 evaluated runs, and 18 model bundles remained available. |
+| Export | The complete v17 export streamed from the workstation: 1,528,266 bytes and 15 files. ZIP integrity passed. |
+| Automated checks | All 188 tests passed. Ruff checks and the frontend production build passed. |
+
+The live check found an expired temporary tunnel address whose process was still running. The connector now probes its signed public route before it reports ready. Three failed probes renew the tunnel address. The local app and research jobs continue during renewal.
+
+The first benchmark job from the login service failed because its PATH did not include the macOS `sysctl` command. The service configuration now includes the standard system paths. The benchmark uses the absolute system command path and retains measured results if optional CPU metadata is unavailable. The later hosted benchmark completed successfully. Failed job records remain in the local job history.
+
+This release changes demo access and connection reliability. It does not retrain the models, change payment policy, or establish genuine human validation.

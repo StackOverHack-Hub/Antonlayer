@@ -1,11 +1,12 @@
 import hashlib
 import json
 import time
+from dataclasses import replace
 
 import pytest
 from fastapi.testclient import TestClient
 
-from backend.hosting import COOKIE, PASSWORD_ROUNDS, HostedConfig
+from backend.hosting import COOKIE, PASSWORD_ROUNDS, HostedAccessMiddleware, HostedConfig
 from backend.main import create_app
 
 ORIGIN = "https://workspace.example.com"
@@ -89,6 +90,48 @@ def test_login_attempt_and_body_limits(hosted):
     for _ in range(10):
         assert hosted.post("/login", data={"password": "wrong"}).status_code == 401
     assert hosted.post("/login", data={"password": "wrong"}).status_code == 429
+
+
+def test_demo_entry_requires_explicit_configuration(hosted):
+    assert 'name="username"' in hosted.get("/login").text
+    assert hosted.post("/login", data={"mode": "demo"}).status_code == 401
+
+
+def test_demo_login_full_application_logout_and_origin_checks(tmp_path):
+    config = HostedConfig("tester", "ab" * 16, "cd" * 32, "ef" * 32, TOKEN, ORIGIN, True)
+    app = HostedAccessMiddleware(create_app(tmp_path / "bank"), config)
+    with TestClient(
+        app,
+        base_url=ORIGIN,
+        headers={"X-Antonlayer-Origin": TOKEN, "Origin": ORIGIN},
+        follow_redirects=False,
+    ) as client:
+        page = client.get("/login")
+        assert "Enter demo" in page.text
+        assert 'name="username"' not in page.text
+        assert 'name="password"' not in page.text
+        assert "Shared demo workspace" in page.text
+        assert client.get("/v1/health").status_code == 401
+        assert client.post("/login", data={}).status_code == 401
+        assert (
+            client.post("/login", data={"mode": "demo"}, headers={"Origin": ""}).status_code == 403
+        )
+        logged_in = client.post("/login", data={"mode": "demo"})
+        assert logged_in.status_code == 303
+        assert "HttpOnly" in logged_in.headers["set-cookie"]
+        assert client.get("/v1/health").json()["mock_bank"] is True
+        assert client.get("/v1/lab/overview").status_code == 200
+        assert client.post("/v1/demo/legitimate-agent", json={}).status_code == 200
+        assert client.post("/logout").status_code == 200
+        assert client.get("/v1/lab/overview").status_code == 401
+
+
+def test_demo_session_cannot_survive_return_to_private_mode():
+    private = HostedConfig("tester", "ab" * 16, "cd" * 32, "ef" * 32, TOKEN, ORIGIN)
+    demo = replace(private, demo_login=True)
+    assert demo.valid_cookie(demo.issue_cookie())
+    assert not private.valid_cookie(demo.issue_cookie())
+    assert not demo.valid_cookie(private.issue_cookie())
 
 
 def test_hosted_configuration_fails_closed_and_sessions_expire(tmp_path, monkeypatch):

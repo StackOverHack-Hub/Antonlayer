@@ -14,6 +14,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--expected-account", required=True)
     parser.add_argument("--apply", action="store_true")
+    access_options = parser.add_mutually_exclusive_group()
+    access_options.add_argument("--demo-login", action="store_true")
+    access_options.add_argument("--private-login", action="store_true")
     options = parser.parse_args()
     session = boto3.Session(region_name="ap-southeast-2")
     if session.client("sts").get_caller_identity()["Account"] != options.expected_account:
@@ -28,6 +31,14 @@ def main():
     if current["Environment"]["Variables"]["ANTONLAYER_WORKER_KEY"] != private["worker_key"]:
         raise SystemExit("Pairing configuration does not match")
     print("Update gateway code and site assets; retain pairing and infrastructure", flush=True)
+    mode_change = True if options.demo_login else False if options.private_login else None
+    if mode_change is not None:
+        print(
+            "Enable public one-click demo entry with full application access"
+            if mode_change
+            else "Require private workspace credentials",
+            flush=True,
+        )
     if not options.apply:
         return
     s3 = session.client("s3")
@@ -38,6 +49,19 @@ def main():
         FunctionName=deployment["function"], S3Bucket=bucket, S3Key="private/lambda.zip"
     )
     functions.get_waiter("function_updated_v2").wait(FunctionName=deployment["function"])
+    if mode_change is not None:
+        variables = dict(current["Environment"]["Variables"])
+        access = json.loads(variables["ANTONLAYER_HOSTED_ACCESS"])
+        access["demo_login"] = mode_change
+        variables["ANTONLAYER_HOSTED_ACCESS"] = json.dumps(access)
+        functions.update_function_configuration(
+            FunctionName=deployment["function"], Environment={"Variables": variables}
+        )
+        functions.get_waiter("function_updated_v2").wait(FunctionName=deployment["function"])
+        private["access"]["demo_login"] = mode_change
+        private_path = Path("deploy-private.json")
+        private_path.write_text(json.dumps(private, indent=2))
+        private_path.chmod(0o600)
     with zipfile.ZipFile("site.zip") as archive:
         for item in sorted(archive.infolist(), key=lambda item: item.filename == "index.html"):
             if not item.is_dir():

@@ -2,7 +2,7 @@
 
 The AWS interface uses the full local application. It does not use a reduced dataset or a separate demo bank. Collection, local LLM inference, model training, evaluation, model activation, session storage, and exports stay on the workstation.
 
-The deployed workspace is [Antonlayer](https://d1atd4q4cbwpmf.cloudfront.net). Its private sign-in details are in `.antonlayer/cloud/login.json` on the paired workstation. The macOS login service is installed on that machine.
+The deployed workspace is [Antonlayer](https://d1atd4q4cbwpmf.cloudfront.net). Access mode is selected at deployment. Private sign-in details are in `.antonlayer/cloud/login.json` on the paired workstation. The macOS login service is installed on that machine.
 
 ```mermaid
 flowchart LR
@@ -30,7 +30,7 @@ Read tickets stream traces, plots, and complete exports from the workstation. Th
 uv run --locked python -m scripts.local_connector
 ```
 
-The connector starts the local application on port 8008 if needed. It uses the existing v17 bank directory and the active v13 model. It listens on loopback port 8010. It does not open a router port. A new tunnel address is registered automatically after reconnection.
+The connector starts the local application on port 8008 if needed. It uses the existing v17 bank directory and the active v13 model. It listens on loopback port 8010. It does not open a router port. A new tunnel address is registered automatically after reconnection. Each heartbeat checks the signed public tunnel route. A local process alone does not count as a working connection. Three failed public probes renew the tunnel address while the local app and research jobs keep running.
 
 On macOS, install the login service with:
 
@@ -70,6 +70,24 @@ python update.py --expected-account ACCOUNT_ID --apply
 ```
 
 This retains the infrastructure and pairing configuration. It updates the gateway and site assets. Browser requests and worker registration include the body hash required by the protected AWS function URL.
+
+### Demo entry
+
+Enable the public demo entry with the same update package:
+
+```sh
+python update.py --expected-account ACCOUNT_ID --demo-login --apply
+```
+
+Visitors select **Enter demo** without an account or password. The shared demo keeps the full application, including local research jobs, datasets, models, and exports. Anyone with the workspace link can enter. Use fictional data. The local connector still requires its private worker key and signed requests.
+
+**Exit demo** clears the browser session. Cookies are signed, expire after 12 hours, and are restricted to the current access mode. Switching back to private access invalidates demo cookies:
+
+```sh
+python update.py --expected-account ACCOUNT_ID --private-login --apply
+```
+
+Updates without either access flag retain the current mode. Private access is the default for new configurations.
 
 The deployment uses S3, CloudFront, a small Lambda gateway, and a provisioned DynamoDB registry. It creates no always-on server. The script requires an active AWS Free account and checks the shared DynamoDB free capacity before it creates the table. It does not upgrade the account plan. Free allowances and account credits are time and usage limited; this is not a guarantee of perpetual free hosting.
 

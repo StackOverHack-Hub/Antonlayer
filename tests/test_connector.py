@@ -1,6 +1,7 @@
 import base64
 import hashlib
 import io
+import json
 import time
 import uuid
 from urllib.parse import parse_qs, urlsplit
@@ -49,8 +50,8 @@ def envelope(path, method="GET", body=b"", issued_at=None):
     }
 
 
-@pytest.fixture
-def bridge(tmp_path, monkeypatch):
+@pytest.fixture(params=[False, True], ids=["private", "demo"])
+def bridge(tmp_path, monkeypatch, request):
     config = {"target_url": "http://127.0.0.1:8008", "cloud_origin": ORIGIN, "worker_key": KEY}
     salt = "ab" * 16
     access = HostedConfig(
@@ -60,6 +61,7 @@ def bridge(tmp_path, monkeypatch):
         "cd" * 32,
         TOKEN,
         ORIGIN,
+        request.param,
     )
     registry = Registry()
     bank = TestClient(
@@ -98,7 +100,11 @@ def bridge(tmp_path, monkeypatch):
 
 
 def sign_in(cloud):
-    result = cloud.post("/login", data={"username": "researcher", "password": "test-password"})
+    demo = "Enter demo" in cloud.get("/login").text
+    result = cloud.post(
+        "/login",
+        data={"mode": "demo"} if demo else {"username": "researcher", "password": "test-password"},
+    )
     assert result.status_code == 303
 
 
@@ -211,7 +217,8 @@ def test_full_size_exports_stream_and_tasks_keep_hosted_links(bridge, monkeypatc
     assert result.headers["access-control-allow-origin"] == ORIGIN
 
 
-def test_worker_registration_hash_matches_actual_wire_body(monkeypatch):
+@pytest.mark.parametrize("ready", [None, False, True])
+def test_worker_registration_hash_matches_actual_wire_body(monkeypatch, ready):
     from scripts.local_connector import register
 
     monkeypatch.setattr("scripts.local_connector.app_ready", lambda _: True)
@@ -222,6 +229,48 @@ def test_worker_registration_hash_matches_actual_wire_body(monkeypatch):
         return io.BytesIO(b'{"registered":true}')
 
     monkeypatch.setattr("scripts.local_connector.urlopen", send)
-    assert register({"cloud_origin": ORIGIN, "worker_key": KEY}, TUNNEL)["registered"]
+    assert register({"cloud_origin": ORIGIN, "worker_key": KEY}, TUNNEL, ready=ready)["registered"]
     request = captured["request"]
     assert request.get_header("X-amz-content-sha256") == hashlib.sha256(request.data).hexdigest()
+    assert json.loads(request.data)["ready"] is (True if ready is None else ready)
+
+
+def test_tunnel_health_probe_checks_the_signed_public_route(monkeypatch):
+    from scripts.local_connector import tunnel_ready
+
+    nonces = []
+
+    def send(url, timeout):
+        parsed = urlsplit(url)
+        assert parsed.netloc == urlsplit(TUNNEL).netloc and parsed.path == "/download"
+        query = parse_qs(parsed.query)
+        value = decode_request(query["token"][0], query["signature"][0], KEY)
+        assert value["method"] == "GET" and value["path"] == "/v1/health"
+        assert value["body"] == "" and timeout == 8
+        nonces.append(value["nonce"])
+        return io.BytesIO(b'{"mock_bank":true}')
+
+    monkeypatch.setattr("scripts.local_connector.urlopen", send)
+    assert tunnel_ready({"worker_key": KEY}, TUNNEL)
+    assert tunnel_ready({"worker_key": KEY}, TUNNEL)
+    assert len(set(nonces)) == 2
+
+
+@pytest.mark.parametrize("payload", [b'{"mock_bank":false}', b"not-json", b"null"])
+def test_unhealthy_tunnel_responses_are_not_advertised_as_ready(monkeypatch, payload):
+    from scripts.local_connector import tunnel_ready
+
+    monkeypatch.setattr("scripts.local_connector.urlopen", lambda *_a, **_k: io.BytesIO(payload))
+    assert not tunnel_ready({"worker_key": KEY}, TUNNEL)
+
+
+def test_expired_tunnel_dns_is_not_ready(monkeypatch):
+    from urllib.error import URLError
+
+    from scripts.local_connector import tunnel_ready
+
+    def unavailable(*_args, **_kwargs):
+        raise URLError("Unit expired tunnel DNS")
+
+    monkeypatch.setattr("scripts.local_connector.urlopen", unavailable)
+    assert not tunnel_ready({"worker_key": KEY}, TUNNEL)

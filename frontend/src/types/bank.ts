@@ -18,6 +18,7 @@ export type HealthStatus = {
 
 export type ComputeStatus = {
   mode: "local" | "local_connector";
+  access_mode?: "private" | "demo";
   online: boolean;
   execution_location: "local";
   full_functionality: boolean;

@@ -19,6 +19,7 @@ export function Topbar() {
   const { route, collectionRequested } = useRouter();
   const { health, modelLabel, compute } = useHealth();
   const { openPalette, topbarAction } = useShell();
+  const exitLabel = compute?.access_mode === "demo" ? "Exit demo" : "Sign out";
 
   const isMac =
     typeof navigator !== "undefined" &&
@@ -69,8 +70,8 @@ export function Topbar() {
           <button
             type="button"
             className="al-theme-btn"
-            aria-label="Sign out"
-            title="Sign out"
+            aria-label={exitLabel}
+            title={exitLabel}
             onClick={() => {
               void requestJson("/logout", {}).then(() =>
                 window.location.assign("/login"),

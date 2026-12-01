@@ -1,4 +1,4 @@
-"""Opt-in access gate for a private hosted research workspace."""
+"""Hosted workspace sessions with optional public demo entry."""
 
 import asyncio
 import hashlib
@@ -28,6 +28,11 @@ class HostedConfig:
     cookie_key: str
     origin_token: str
     public_origin: str
+    demo_login: bool = False
+
+    @property
+    def access_mode(self):
+        return "demo" if self.demo_login else "private"
 
     @classmethod
     def load(cls, path: Path):
@@ -42,6 +47,7 @@ class HostedConfig:
             or origin.fragment
             or config.public_origin.endswith("/")
             or not config.username
+            or type(config.demo_login) is not bool
             or len(config.origin_token) < 32
             or len(bytes.fromhex(config.salt)) < 16
             or len(bytes.fromhex(config.cookie_key)) < 32
@@ -59,17 +65,18 @@ class HostedConfig:
         )
 
     def issue_cookie(self):
-        payload = f"{int(time.time()) + SESSION_SECONDS}:{secrets.token_hex(16)}"
+        payload = f"{int(time.time()) + SESSION_SECONDS}:{self.access_mode}:{secrets.token_hex(16)}"
         signature = hmac.digest(bytes.fromhex(self.cookie_key), payload.encode(), "sha256").hex()
         return f"{payload}.{signature}"
 
     def valid_cookie(self, value):
         try:
             payload, signature = value.rsplit(".", 1)
-            expiry, nonce = payload.split(":", 1)
+            expiry, mode, nonce = payload.split(":", 2)
             expected = hmac.digest(bytes.fromhex(self.cookie_key), payload.encode(), "sha256").hex()
             return (
                 len(nonce) == 32
+                and mode == self.access_mode
                 and int(time.time()) < int(expiry) <= int(time.time()) + SESSION_SECONDS
                 and hmac.compare_digest(signature, expected)
             )
@@ -111,6 +118,26 @@ form.addEventListener('submit',async(event)=>{
  button.disabled=false;
 });
 </script></body></html>"""
+
+DEMO_LOGIN_PAGE = (
+    LOGIN_PAGE.replace("Sign in · Antonlayer", "Demo login · Antonlayer")
+    .replace("Sign in to your workspace.", "Explore the Antonlayer demo.")
+    .replace(
+        "Review payments and research in a private environment.",
+        "Explore payments, agent trust, and the full research workbench. No account needed.",
+    )
+    .replace(
+        '<label>Username<input name="username" autocomplete="username" required maxlength="100"></label>\n'
+        '<label>Password<input name="password" type="password" autocomplete="current-password" required\n'
+        'maxlength="256"></label>',
+        '<input type="hidden" name="mode" value="demo">',
+    )
+    .replace('type="submit">Sign in</button>', 'type="submit">Enter demo</button>')
+    .replace("Check your sign-in details.", "Unable to start the demo. Try again.")
+    .replace(
+        "Mock bank · All funds are fictional.", "Shared demo workspace · All funds are fictional."
+    )
+)
 
 
 class HostedAccessMiddleware:
@@ -168,19 +195,29 @@ class HostedAccessMiddleware:
             valid = False
         if not valid:
             response = (
-                JSONResponse({"detail": "Sign in to the workspace."}, 401)
+                JSONResponse(
+                    {
+                        "detail": "Enter the demo."
+                        if self.config.demo_login
+                        else "Sign in to the workspace."
+                    },
+                    401,
+                )
                 if path.startswith("/v1/")
                 else RedirectResponse("/login", 303)
             )
             return await response(scope, receive, protected_send)
         scope.setdefault("state", {}).update(
-            hosted_authenticated=True, hosted_public_origin=self.config.public_origin
+            hosted_authenticated=True,
+            hosted_public_origin=self.config.public_origin,
+            hosted_access_mode=self.config.access_mode,
         )
         await self.app(scope, receive, protected_send)
 
     async def login(self, scope, receive, headers):
+        page = DEMO_LOGIN_PAGE if self.config.demo_login else LOGIN_PAGE
         if scope["method"] == "GET":
-            return HTMLResponse(LOGIN_PAGE.replace("ERROR_PLACEHOLDER", ""))
+            return HTMLResponse(page.replace("ERROR_PLACEHOLDER", ""))
         if scope["method"] != "POST":
             return JSONResponse({"detail": "Method not allowed."}, 405)
         ip = headers.get("x-forwarded-for", "unknown").split(",")[-1].strip()
@@ -205,12 +242,19 @@ class HostedAccessMiddleware:
         except (UnicodeError, ValueError):
             return JSONResponse({"detail": "Invalid login form."}, 400)
         attempts.append(time.monotonic())
-        if not await asyncio.to_thread(self.config.password_matches, username, password):
+        accepted = (
+            fields.get("mode") == ["demo"]
+            if self.config.demo_login
+            else await asyncio.to_thread(self.config.password_matches, username, password)
+        )
+        if not accepted:
+            error = (
+                "Select Enter demo to start a session."
+                if self.config.demo_login
+                else "Check your sign-in details."
+            )
             return HTMLResponse(
-                LOGIN_PAGE.replace(
-                    "ERROR_PLACEHOLDER",
-                    '<p class="error" role="alert">Check your sign-in details.</p>',
-                ),
+                page.replace("ERROR_PLACEHOLDER", f'<p class="error" role="alert">{error}</p>'),
                 401,
             )
         attempts.clear()

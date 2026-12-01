@@ -67,7 +67,7 @@ def create_cloud_app(registry, config, worker_key):
 
     @app.get("/v1/connection")
     def connection():
-        return status(registry)[0]
+        return {**status(registry)[0], "access_mode": config.access_mode}
 
     @app.api_route("/v1/{path:path}", methods=["GET", "POST", "HEAD"])
     @app.api_route("/docs", methods=["GET"])

@@ -1,0 +1,46 @@
+{
+  "access_mode": "demo",
+  "online": true,
+  "full_functionality": true,
+  "model": "trained-bfcce08848c524b3",
+  "local_models": [
+    "llama3.2:3b",
+    "forgeathon-qwen3-4b:latest",
+    "qwen3:4b-instruct"
+  ],
+  "scenarios": {
+    "human": {
+      "session_id": "ses_f3c0ab95acec47919285c80eea41d62a",
+      "action": "step_up"
+    },
+    "legitimate-agent": {
+      "session_id": "ses_2006b4c7d95b439fbaac0cd6d636d7b8",
+      "action": "step_up"
+    },
+    "malicious-agent": {
+      "session_id": "ses_b73d80209b3f48d8902f15bcc24067c8",
+      "action": "block"
+    }
+  },
+  "local_job": {
+    "id": "job-a0ed5a8470a84922ae50596f999d029f",
+    "name": "public-demo-connectivity-1796109200",
+    "status": "succeeded",
+    "pid": 60980
+  },
+  "inventory": {
+    "collections": 232,
+    "releases": 19,
+    "runs": 19,
+    "models": 18
+  },
+  "export": {
+    "bytes": 1528266,
+    "files": 15,
+    "direct_from_local": true
+  },
+  "logout_revoked_access": true,
+  "automated_tests_passed": 188,
+  "verified_on": "2026-12-01",
+  "genuine_human_validation": false
+}

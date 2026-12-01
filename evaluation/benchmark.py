@@ -17,6 +17,23 @@ from backend.main import create_app
 from dataset.records import canonical
 
 
+def cpu_description():
+    fallback = platform.processor() or "unavailable"
+    if platform.system() == "Darwin":
+        try:
+            # macOS login services can omit /usr/sbin from PATH.
+            return (
+                subprocess.check_output(
+                    ["/usr/sbin/sysctl", "-n", "machdep.cpu.brand_string"], text=True, timeout=3
+                ).strip()
+                or fallback
+            )
+        except (OSError, subprocess.SubprocessError):
+            # Optional hardware metadata must not discard measured results.
+            return fallback
+    return fallback
+
+
 def percentiles(values):
     ordered = sorted(values)
 
@@ -154,11 +171,7 @@ def benchmark(model_path: Path, output: Path, *, calls=10000, warmup=100):
                     "platform": platform.platform(),
                     "architecture": platform.machine(),
                     "python": platform.python_version(),
-                    "cpu": subprocess.check_output(
-                        ["sysctl", "-n", "machdep.cpu.brand_string"], text=True
-                    ).strip()
-                    if platform.system() == "Darwin"
-                    else platform.processor(),
+                    "cpu": cpu_description(),
                     "logical_cpus": os.cpu_count(),
                 },
                 "warmup_calls": warmup,
