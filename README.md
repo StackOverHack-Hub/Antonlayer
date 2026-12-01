@@ -1,6 +1,6 @@
 # Antonlayer
 
-Antonlayer is a local Know Your Agent (KYA) prototype for Problem Statement 2 of the Perfios × IIT Bombay Techfest 2026 hackathon.
+Antonlayer is a local Know Your Agent (KYA) prototype.
 
 It has a working mock payment flow, chronological event log, scoring API, and analyst workbench. It checks real local Ed25519 signatures and mandate limits before it permits a fictional payment.
 
@@ -131,9 +131,8 @@ Regenerate fixtures after their signatures expire, after authority changes, or a
 | [Implementation record](docs/implementation.md) | Completed scope, validation evidence, and remaining work |
 | [Behavioural model study](docs/behaviour-models.md) | Hard-mode limits, behaviour-only risk, delegation evidence, and matched tool controls |
 | [Collection and model guide](docs/data-and-models.md) | Collection protocol, consent handoff, split rules, reproduction, limitations |
-| [Round 1 abstract draft](docs/round-1-abstract.md) | Proposed submission text and items to confirm before submission |
 
-Next work is consent-based human collection and a larger, more diverse observed agent dataset. Freeze a new release before further model changes. The Round 1 abstract is due on **30 November 2026**, according to the inspected [competition portal](https://techfest.org/competitions/Agentic-AI). Its exact cutoff time was not shown.
+Next work is consent-based human collection and a larger, more diverse observed agent dataset. Freeze a new release before further model changes.
 
 Research source: [Perfios BFSI notebook](https://notebook.google.com/notebook/92388c89-0280-493b-91dc-b687a6b27df5).
 
